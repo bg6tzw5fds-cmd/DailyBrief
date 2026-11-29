@@ -1,0 +1,3214 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>投資晨報 · 2026-11-30</title>
+<style>
+  :root {
+    --bg: #fafaf9;
+    --bg-elevated: #ffffff;
+    --fg: #18181b;
+    --fg-soft: #3f3f46;
+    --muted: #71717a;
+    --rule: #e4e4e7;
+    --card: #f4f4f5;
+    --link: #1d4ed8;
+    --accent: #18181b;
+    --accent-fg: #fafaf9;
+    --rank-high-bg: #fee2e2;
+    --rank-high-fg: #991b1b;
+    --rank-mid-bg: #fef3c7;
+    --rank-mid-fg: #92400e;
+    --rank-low-bg: #e0e7ff;
+    --rank-low-fg: #3730a3;
+    --hero-grad-from: #fafaf9;
+    --hero-grad-to: #f4f4f5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0a0a0a;
+      --bg-elevated: #18181b;
+      --fg: #fafafa;
+      --fg-soft: #d4d4d8;
+      --muted: #a1a1aa;
+      --rule: #27272a;
+      --card: #18181b;
+      --link: #93c5fd;
+      --accent: #fafafa;
+      --accent-fg: #0a0a0a;
+      --rank-high-bg: rgba(239,68,68,0.18);
+      --rank-high-fg: #fca5a5;
+      --rank-mid-bg: rgba(245,158,11,0.18);
+      --rank-mid-fg: #fcd34d;
+      --rank-low-bg: rgba(99,102,241,0.18);
+      --rank-low-fg: #a5b4fc;
+      --hero-grad-from: #18181b;
+      --hero-grad-to: #0a0a0a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+      "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+
+  /* ===== header ===== */
+  header.report-header { margin-bottom: 1.25rem; }
+  .eyebrow {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  h1.report-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin: 0.4rem 0 1.2rem;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .archive-link {
+    display: inline-block;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--rule);
+    padding-bottom: 1px;
+  }
+  .archive-link:hover { color: var(--accent); border-bottom-style: solid; }
+  .hero-card {
+    background: linear-gradient(135deg, var(--hero-grad-from) 0%, var(--hero-grad-to) 100%);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--accent);
+    padding: 1rem 1.4rem;
+    border-radius: 0.6rem;
+  }
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .hero-headline {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0.35rem 0 0;
+    line-height: 1.45;
+    color: var(--fg);
+  }
+  .overview-card {
+    margin: 0.7rem 0 0;
+    padding: 0.7rem 1.1rem;
+    background: var(--card);
+    border-radius: 0.5rem;
+    border-left: 3px solid var(--muted);
+  }
+  .overview-card .eyebrow { display: block; margin-bottom: 0.3rem; }
+  .overview-text {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: var(--fg-soft);
+  }
+
+  /* ===== primary tabs ===== */
+  .tabs {
+    display: flex;
+    gap: 0.25rem;
+    margin: 1.25rem 0 0.75rem;
+    border-bottom: 1px solid var(--rule);
+    flex-wrap: wrap;
+  }
+  .tab {
+    background: none;
+    border: none;
+    padding: 0.7rem 1.1rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    font-family: inherit;
+    transition: color 0.15s;
+  }
+  .tab:hover { color: var(--fg); }
+  .tab.active {
+    color: var(--fg);
+    border-bottom-color: var(--accent);
+  }
+  .tab .count {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-left: 0.4rem;
+    font-weight: 400;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* ===== digest (AI 简报) — compact ===== */
+  .digest-category { margin-bottom: 1.1rem; }
+  .category-header {
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem;
+    margin: 0 0 0.55rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .category-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--fg);
+    margin: 0;
+    letter-spacing: 0.05em;
+  }
+  .category-count {
+    font-size: 0.7rem;
+    color: var(--muted);
+    background: var(--card);
+    padding: 0.12rem 0.45rem;
+    border-radius: 999px;
+  }
+  .brief-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  @media (min-width: 720px) {
+    .brief-list { grid-template-columns: 1fr 1fr; }
+  }
+  .brief {
+    background: var(--bg-elevated);
+    border: 1px solid var(--rule);
+    border-radius: 0.5rem;
+    padding: 0.7rem 0.95rem;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .brief:hover {
+    border-color: var(--muted);
+    transform: translateY(-1px);
+  }
+  .brief-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    margin-bottom: 0.3rem;
+  }
+  .brief-source {
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 500;
+  }
+  .brief-rank {
+    font-size: 0.7rem;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .brief-rank.high { background: var(--rank-high-bg); color: var(--rank-high-fg); }
+  .brief-rank.mid  { background: var(--rank-mid-bg);  color: var(--rank-mid-fg); }
+  .brief-rank.low  { background: var(--rank-low-bg);  color: var(--rank-low-fg); }
+  .brief-title {
+    font-size: 0.98rem;
+    font-weight: 600;
+    margin: 0 0 0.3rem;
+    line-height: 1.35;
+  }
+  .brief-title a { color: var(--fg); text-decoration: none; }
+  .brief-title a:hover { color: var(--link); text-decoration: underline; }
+  .brief-summary {
+    margin: 0;
+    color: var(--fg-soft);
+    font-size: 0.86rem;
+    line-height: 1.55;
+  }
+
+  .editor-card {
+    background: var(--card);
+    border-left: 3px solid var(--muted);
+    border-radius: 0.5rem;
+    padding: 1rem 1.3rem;
+    margin: 1.5rem 0 1.2rem;
+  }
+  .editor-card .eyebrow { display: block; margin-bottom: 0.4rem; }
+  .editor-text {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--fg);
+  }
+  .keywords { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.5rem; }
+  .keyword {
+    background: var(--card);
+    color: var(--fg-soft);
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+  }
+
+  /* ===== L2 sub-tabs ===== */
+  .sub-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 1rem 0;
+  }
+  .sub-tab {
+    background: var(--card);
+    border: 1px solid transparent;
+    padding: 0.5rem 1.05rem;
+    border-radius: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--fg-soft);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .sub-tab:hover { border-color: var(--muted); color: var(--fg); }
+  .sub-tab.active {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+  .sub-tab .count {
+    font-size: 0.7rem;
+    opacity: 0.75;
+    margin-left: 0.4rem;
+    font-weight: 400;
+  }
+  .sub-content { display: none; }
+  .sub-content.active { display: block; }
+
+  /* ===== L3 source-tabs ===== */
+  .source-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0.9rem 0 1.3rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .source-tab {
+    background: none;
+    border: 1px solid var(--rule);
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.83rem;
+    color: var(--fg-soft);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .source-tab:hover { border-color: var(--muted); color: var(--fg); }
+  .source-tab.active {
+    background: var(--fg);
+    color: var(--bg);
+    border-color: var(--fg);
+  }
+  .source-tab .count {
+    font-size: 0.7rem;
+    opacity: 0.75;
+    margin-left: 0.3rem;
+  }
+  .source-content { display: none; }
+  .source-content.active { display: block; }
+
+  /* ===== article cards in raw panels ===== */
+  .article {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .article:first-child { padding-top: 0; }
+  .article:last-child { border-bottom: none; }
+  .article-title {
+    font-size: 1rem;
+    margin: 0 0 0.3rem;
+    font-weight: 500;
+    line-height: 1.45;
+  }
+  .article-title a { color: var(--fg); text-decoration: none; }
+  .article-title a:hover { color: var(--link); text-decoration: underline; }
+  .article-meta { color: var(--muted); font-size: 0.76rem; margin: 0 0 0.35rem; }
+  .article-stats {
+    color: var(--muted);
+    font-size: 0.8rem;
+    margin: 0 0 0.4rem;
+    font-feature-settings: "tnum";
+  }
+  .article-excerpt {
+    margin: 0;
+    color: var(--fg-soft);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  .article-summary {
+    margin: 0.55rem 0 0;
+    padding: 0.6rem 0.85rem;
+    background: var(--card);
+    border-left: 2px solid var(--link);
+    border-radius: 0.3rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--fg);
+  }
+  .summary-label {
+    display: inline-block;
+    font-size: 0.68rem;
+    color: var(--link);
+    margin-right: 0.4rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .empty {
+    color: var(--muted);
+    text-align: center;
+    padding: 2rem 0;
+    font-size: 0.9rem;
+  }
+
+  /* ===== trading panel ===== */
+  .crypto-widgets {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.55rem;
+    margin: 0.4rem 0 1.2rem;
+  }
+  @media (min-width: 720px) {
+    .crypto-widgets { grid-template-columns: repeat(4, 1fr); }
+  }
+  .crypto-widget {
+    background: var(--bg-elevated);
+    border: 1px solid var(--rule);
+    border-radius: 0.5rem;
+    padding: 0.7rem 0.85rem;
+    text-align: center;
+  }
+  .widget-label {
+    font-size: 0.7rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.3rem;
+  }
+  .widget-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--fg);
+    line-height: 1.1;
+  }
+  .widget-sub {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 0.25rem;
+  }
+  .widget-sub.positive { color: #dc2626; }
+  .widget-sub.negative { color: #16a34a; }
+  @media (prefers-color-scheme: dark) {
+    .widget-sub.positive { color: #fca5a5; }
+    .widget-sub.negative { color: #4ade80; }
+  }
+  .crypto-widget.fg-fear-extreme { border-left: 4px solid #b91c1c; }
+  .crypto-widget.fg-fear-extreme .widget-value { color: #b91c1c; }
+  .crypto-widget.fg-fear { border-left: 4px solid #d97706; }
+  .crypto-widget.fg-fear .widget-value { color: #d97706; }
+  .crypto-widget.fg-neutral { border-left: 4px solid var(--muted); }
+  .crypto-widget.fg-greed { border-left: 4px solid #65a30d; }
+  .crypto-widget.fg-greed .widget-value { color: #65a30d; }
+  .crypto-widget.fg-greed-extreme { border-left: 4px solid #dc2626; }
+  .crypto-widget.fg-greed-extreme .widget-value { color: #dc2626; }
+  @media (prefers-color-scheme: dark) {
+    .crypto-widget.fg-fear-extreme .widget-value,
+    .crypto-widget.fg-fear .widget-value { color: #4ade80; }
+    .crypto-widget.fg-greed .widget-value,
+    .crypto-widget.fg-greed-extreme .widget-value { color: #fca5a5; }
+  }
+
+  .trading-overview-card {
+    margin: 0 0 1.5rem;
+    padding: 1rem 1.3rem;
+    background: var(--card);
+    border-radius: 0.5rem;
+    border-left: 3px solid var(--accent);
+  }
+  .trading-overview-card .eyebrow { display: block; margin-bottom: 0.4rem; }
+  .trading-overview-text { font-size: 0.92rem; line-height: 1.75; color: var(--fg-soft); margin: 0; }
+
+  .trading-section-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin: 1.5rem 0 0.8rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--rule);
+    color: var(--fg);
+    letter-spacing: 0.05em;
+  }
+
+  /* picks (Sonnet's watchlist) */
+  .trading-picks {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+  @media (min-width: 720px) {
+    .trading-picks { grid-template-columns: 1fr 1fr; }
+  }
+  .trading-pick {
+    background: var(--bg-elevated);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--muted);
+    border-radius: 0.5rem;
+    padding: 0.8rem 1rem;
+  }
+  .trading-pick.stance-bull { border-left-color: #dc2626; }
+  .trading-pick.stance-bear { border-left-color: #16a34a; }
+  .trading-pick.stance-neutral { border-left-color: var(--muted); }
+  .pick-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    margin-bottom: 0.45rem;
+  }
+  .pick-symbol-block {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .pick-symbol { font-weight: 700; font-size: 1rem; color: var(--fg); }
+  .pick-name { color: var(--muted); font-size: 0.82rem; }
+  .pick-stance {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .pick-stance-bull { background: rgba(220,38,38,0.12); color: #dc2626; }
+  .pick-stance-bear { background: rgba(22,163,74,0.12); color: #16a34a; }
+  .pick-stance-neutral { background: var(--card); color: var(--muted); }
+  .pick-rationale { margin: 0; font-size: 0.88rem; line-height: 1.65; color: var(--fg-soft); }
+
+  /* asset-group tabs */
+  .trading-group-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0.6rem 0 1.2rem;
+  }
+  .trading-group-tab {
+    background: var(--card);
+    border: 1px solid transparent;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--fg-soft);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .trading-group-tab:hover { border-color: var(--muted); color: var(--fg); }
+  .trading-group-tab.active {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+  .trading-group-tab .count {
+    font-size: 0.7rem;
+    opacity: 0.75;
+    margin-left: 0.4rem;
+    font-weight: 400;
+  }
+  .trading-group-content { display: none; }
+  .trading-group-content.active { display: block; }
+
+  /* ticker cards */
+  .ticker-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--rule);
+    border-radius: 0.55rem;
+    padding: 0.85rem 1.1rem;
+    margin-bottom: 0.7rem;
+  }
+  .ticker-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.65rem;
+  }
+  .ticker-id { min-width: 0; }
+  .ticker-symbol { margin: 0; font-size: 1rem; font-weight: 700; font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; }
+  .ticker-name { margin: 0.15rem 0 0; font-size: 0.82rem; color: var(--muted); }
+  .ticker-price-block { text-align: right; flex-shrink: 0; }
+  .ticker-price { display: block; font-size: 1.05rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .ticker-pct { display: inline-block; font-size: 0.82rem; font-weight: 500; margin-top: 0.15rem; font-variant-numeric: tabular-nums; }
+  .ticker-pct.positive, .positive { color: #dc2626; }
+  .ticker-pct.negative, .negative { color: #16a34a; }
+
+  .ticker-indicators {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.35rem 0.9rem;
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--fg-soft);
+  }
+  @media (min-width: 720px) {
+    .ticker-indicators { grid-template-columns: repeat(3, 1fr); }
+  }
+  .ticker-indicators > div { display: flex; gap: 0.4rem; align-items: baseline; min-width: 0; }
+  .ticker-indicators dt { color: var(--muted); font-size: 0.74rem; margin: 0; white-space: nowrap; }
+  .ticker-indicators dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 500; color: var(--fg); }
+  .ticker-indicators dd.positive { color: #dc2626; }
+  .ticker-indicators dd.negative { color: #16a34a; }
+  .trend-bullish { color: #dc2626; }
+  .trend-bearish { color: #16a34a; }
+  .trend-neutral { color: var(--muted); }
+  .rsi-overbought { color: #d97706; }
+  .rsi-oversold { color: #2563eb; }
+
+  .ticker-signals {
+    margin-top: 0.65rem;
+    padding-top: 0.55rem;
+    border-top: 1px dashed var(--rule);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .signal-pill {
+    font-size: 0.72rem;
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+    font-weight: 500;
+  }
+  .signal-pill.tone-bull { background: rgba(220,38,38,0.13); color: #991b1b; }
+  .signal-pill.tone-bear { background: rgba(22,163,74,0.13); color: #166534; }
+  .signal-pill.tone-caution { background: rgba(217,119,6,0.15); color: #92400e; }
+  @media (prefers-color-scheme: dark) {
+    .signal-pill.tone-bull { color: #fca5a5; }
+    .signal-pill.tone-bear { color: #4ade80; }
+    .signal-pill.tone-caution { color: #fcd34d; }
+    .trend-bullish, .positive, .ticker-pct.positive { color: #fca5a5; }
+    .trend-bearish, .negative, .ticker-pct.negative { color: #4ade80; }
+    .rsi-overbought { color: #fcd34d; }
+    .rsi-oversold { color: #93c5fd; }
+    .trading-pick.stance-bull { border-left-color: #fca5a5; }
+    .trading-pick.stance-bear { border-left-color: #4ade80; }
+    .pick-stance-bull { background: rgba(252,165,165,0.15); color: #fca5a5; }
+    .pick-stance-bear { background: rgba(74,222,128,0.15); color: #4ade80; }
+  }
+  .signal-age { opacity: 0.7; font-weight: 400; }
+
+  .trading-risk {
+    margin: 1.5rem 0 0;
+    padding: 0.9rem 1.2rem;
+    background: var(--card);
+    border-radius: 0.45rem;
+    border-left: 3px solid #d97706;
+  }
+  .trading-risk .eyebrow { display: block; margin-bottom: 0.35rem; }
+  .trading-risk p { margin: 0; font-size: 0.82rem; line-height: 1.65; color: var(--fg-soft); }
+
+  .snapshot-card {
+    margin: 0.9rem 0 1.4rem;
+    padding: 0.8rem 1.1rem 0.6rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--rule);
+    border-radius: 0.5rem;
+  }
+  .snapshot-card .eyebrow { display: block; margin-bottom: 0.4rem; }
+  .snapshot-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  .snapshot-table th {
+    text-align: right; font-weight: 500; color: var(--muted);
+    font-size: 0.75rem; padding: 0.25rem 0.4rem; border-bottom: 1px solid var(--rule);
+  }
+  .snapshot-table th:first-child { text-align: left; }
+  .snapshot-table td { padding: 0.32rem 0.4rem; border-bottom: 1px solid var(--rule); }
+  .snapshot-table tr:last-child td { border-bottom: none; }
+  .snap-name { color: var(--fg); }
+  .snap-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .snapshot-note { margin: 0.45rem 0 0; font-size: 0.72rem; color: var(--muted); }
+  .digest-category { margin-top: 1.2rem; }
+  .market-closed { color: var(--muted) !important; font-weight: 500; }
+  .margin-stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; margin: 0.2rem 0 0.8rem;
+  }
+  @media (max-width: 520px) { .margin-stats { grid-template-columns: repeat(2, 1fr); } }
+  .margin-stats.inst-stats { grid-template-columns: repeat(3, 1fr); }
+  .margin-stats > div { background: var(--card); border-radius: 0.4rem; padding: 0.5rem 0.7rem; }
+  .margin-stats .widget-value { font-size: 1.05rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .margin-stats .widget-label { font-size: 0.72rem; color: var(--muted); }
+  .margin-stats .widget-sub { font-size: 0.78rem; font-variant-numeric: tabular-nums; }
+  .margin-code { color: var(--muted); font-size: 0.75rem; }
+  .margin-sub { font-size: 0.78rem; color: var(--muted); font-weight: 600; margin: 0.9rem 0 0.3rem; }
+  .margin-scroll { overflow-x: auto; }
+  .margin-link { margin: 0.8rem 0 0.2rem; font-size: 0.85rem; }
+  .margin-link a { color: #2563eb; text-decoration: none; font-weight: 600; }
+  .margin-link a:hover { text-decoration: underline; }
+  .margin-scroll .snapshot-table { min-width: 560px; }
+  .snapshot-sma { min-width: 720px; }
+  .snapshot-sma td.snap-name { white-space: normal; }
+  .snap-signals { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-top: 0.2rem; }
+  .snap-signals .signal-pill { font-size: 0.66rem; padding: 0.1rem 0.45rem; }
+  @media (max-width: 520px) {
+    .snapshot-table { font-size: 0.8rem; }
+    .snapshot-table td, .snapshot-table th { padding: 0.28rem 0.25rem; }
+  }
+
+  footer {
+    margin-top: 2.5rem;
+    border-top: 1px solid var(--rule);
+    padding-top: 1.1rem;
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="report-header">
+    <span class="eyebrow">投資晨報</span>
+    <h1 class="report-title">2026-11-30</h1>
+    <a class="archive-link" href="../archive.html">← 歷史晨報</a>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="digest">今日重點</button>
+    <button class="tab" data-tab="trading">市場行情<span class="count">58</span></button>
+    <button class="tab" data-tab="finance">財經要點<span class="count">65</span></button>
+    <button class="tab" data-tab="tech">AI 與半導體<span class="count">34</span></button>
+    <button class="tab" data-tab="politics">國際與地緣<span class="count">12</span></button>
+    
+  </nav>
+
+  <section class="panel active" data-panel="digest">
+    <section class="hero-card">
+      <span class="hero-eyebrow">今日頭條</span>
+      <p class="hero-headline">美股半導體領漲反彈，油價走弱但中東風險未除</p>
+    </section>
+<section class="overview-card">
+      <span class="eyebrow">晨報總覽</span>
+      <p class="overview-text">美股感恩節後半天交易反彈，S&amp;P 500 收 7297 點、漲 1.60%，那斯達克漲 2.31%，費城半導體大漲 4.69%；台股加權指數收 39308 點、漲 0.40%。美國 10 年期公債殖利率 4.94%，美元兌新台幣 32.93，Brent 原油 90.34 美元、跌 0.43%，黃金 3668 美元、漲 1.82%。台股上市融資餘額 4301.72 億元、減少 43.12 億元，融券 184,790 張、增加 11,169 張。Bloomberg 指中東供給回到近戰前水準，油價有望月線首度下跌，但胡塞武裝攻擊沙國設施使風險未除；輝達 GTC DC 將於 11 月 30 日登場，可觀察 AI 基礎建設需求訊號。</p>
+    </section>
+<section class="snapshot-card">
+    <span class="eyebrow">收盤快照</span>
+    <div class="margin-scroll"><table class="snapshot-table snapshot-sma">
+      <thead><tr><th>標的</th><th>最新</th><th>日漲跌</th><th>5 日</th><th>SMA20</th><th>SMA50</th><th>SMA100</th><th>SMA200</th></tr></thead>
+      <tbody><tr><td class="snap-name">S&amp;P 500<div class="snap-signals"><span class="signal-pill tone-bear">SMA50 下穿 SMA100（中期下行訊號） <span class="signal-age">(2 天前)</span></span></div></td><td class="snap-num">7,297.49</td><td class="snap-num positive">+1.60%</td><td class="snap-num positive">+1.70%</td><td class="snap-num negative">7,401.97</td><td class="snap-num negative">7,595.72</td><td class="snap-num negative">7,605.41</td><td class="snap-num negative">7,354.27</td></tr><tr><td class="snap-name">那斯達克綜合<div class="snap-signals"><span class="signal-pill tone-bear">SMA50 下穿 SMA100（中期下行訊號） <span class="signal-age">(2 天前)</span></span></div></td><td class="snap-num">24,129.50</td><td class="snap-num positive">+2.31%</td><td class="snap-num positive">+1.05%</td><td class="snap-num negative">24,609.76</td><td class="snap-num negative">25,932.91</td><td class="snap-num negative">25,999.09</td><td class="snap-num negative">25,172.96</td></tr><tr><td class="snap-name">費城半導體</td><td class="snap-num">9,186.71</td><td class="snap-num positive">+4.69%</td><td class="snap-num negative">-2.47%</td><td class="snap-num negative">9,732.68</td><td class="snap-num negative">11,159.39</td><td class="snap-num negative">11,500.87</td><td class="snap-num negative">10,940.08</td></tr><tr><td class="snap-name">台股加權指數<div class="snap-signals"><span class="signal-pill tone-bear">SMA50 下穿 SMA100（中期下行訊號） <span class="signal-age">(1 天前)</span></span></div></td><td class="snap-num">39,308.08</td><td class="snap-num positive">+0.40%</td><td class="snap-num positive">+9.09%</td><td class="snap-num negative">40,861.38</td><td class="snap-num negative">44,835.64</td><td class="snap-num negative">44,919.65</td><td class="snap-num negative">41,698.61</td></tr><tr><td class="snap-name">歐洲 STOXX 600<div class="snap-signals"><span class="signal-pill tone-bull">站上 SMA200（長期上行訊號） <span class="signal-age">(1 天前)</span></span><span class="signal-pill tone-bull">多頭排列</span></div></td><td class="snap-num">643.85</td><td class="snap-num positive">+1.08%</td><td class="snap-num positive">+2.91%</td><td class="snap-num negative">647.97</td><td class="snap-num positive">642.00</td><td class="snap-num negative">645.24</td><td class="snap-num positive">631.11</td></tr><tr><td class="snap-name">印度 SENSEX</td><td class="snap-num">83,339.26</td><td class="snap-num negative">-1.17%</td><td class="snap-num positive">+0.38%</td><td class="snap-num positive">80,650.13</td><td class="snap-num positive">76,293.26</td><td class="snap-num positive">76,776.05</td><td class="snap-num positive">77,103.52</td></tr><tr><td class="snap-name">台積電<div class="snap-signals"><span class="signal-pill tone-bear">SMA50 下穿 SMA100（中期下行訊號） <span class="signal-age">(5 天前)</span></span><span class="signal-pill tone-bull">MACD 黃金交叉 <span class="signal-age">(今天)</span></span></div></td><td class="snap-num">NT$2,180.00</td><td class="snap-num positive">+1.63%</td><td class="snap-num positive">+9.00%</td><td class="snap-num negative">2,213.00</td><td class="snap-num negative">2,361.80</td><td class="snap-num negative">2,377.25</td><td class="snap-num negative">2,239.53</td></tr><tr><td class="snap-name">美國 10 年期公債殖利率 (%)<div class="snap-signals"><span class="signal-pill tone-bear">MACD 死亡交叉 <span class="signal-age">(3 天前)</span></span></div></td><td class="snap-num">4.94</td><td class="snap-num positive">+1.82%</td><td class="snap-num negative">-2.30%</td><td class="snap-num negative">4.97</td><td class="snap-num negative">5.07</td><td class="snap-num positive">4.89</td><td class="snap-num positive">4.62</td></tr><tr><td class="snap-name">美元指數 DXY<div class="snap-signals"><span class="signal-pill tone-bull">接近 52 週高點</span><span class="signal-pill tone-bull">多頭排列</span></div></td><td class="snap-num">104.03</td><td class="snap-num positive">+0.32%</td><td class="snap-num positive">+0.14%</td><td class="snap-num positive">102.93</td><td class="snap-num positive">102.21</td><td class="snap-num positive">101.09</td><td class="snap-num positive">100.15</td></tr><tr><td class="snap-name">美元 / 新台幣<div class="snap-signals"><span class="signal-pill tone-bull">接近 52 週高點</span><span class="signal-pill tone-bull">多頭排列</span></div></td><td class="snap-num">32.93</td><td class="snap-num negative">-0.14%</td><td class="snap-num negative">-0.10%</td><td class="snap-num positive">32.88</td><td class="snap-num positive">32.40</td><td class="snap-num positive">32.20</td><td class="snap-num positive">31.94</td></tr><tr><td class="snap-name">Brent 原油<div class="snap-signals"><span class="signal-pill tone-bull">站上 SMA200（長期上行訊號） <span class="signal-age">(今天)</span></span><span class="signal-pill tone-bull">MACD 黃金交叉 <span class="signal-age">(今天)</span></span></div></td><td class="snap-num">$90.34</td><td class="snap-num negative">-0.43%</td><td class="snap-num positive">+0.38%</td><td class="snap-num negative">95.93</td><td class="snap-num negative">102.27</td><td class="snap-num negative">96.73</td><td class="snap-num negative">95.08</td></tr><tr><td class="snap-name">黃金<div class="snap-signals"><span class="signal-pill tone-bear">空頭排列</span></div></td><td class="snap-num">$3,668.10</td><td class="snap-num positive">+1.82%</td><td class="snap-num positive">+0.18%</td><td class="snap-num negative">3,851.79</td><td class="snap-num negative">4,049.20</td><td class="snap-num negative">4,184.38</td><td class="snap-num negative">4,415.68</td></tr><tr><td class="snap-name">VIX 恐慌指數<div class="snap-signals"><span class="signal-pill tone-bull">黃金交叉 SMA50 上穿 SMA200（長期上行訊號） <span class="signal-age">(3 天前)</span></span><span class="signal-pill tone-bull">多頭排列</span></div></td><td class="snap-num">23.81</td><td class="snap-num negative">-11.16%</td><td class="snap-num negative">-33.66%</td><td class="snap-num negative">23.82</td><td class="snap-num positive">19.43</td><td class="snap-num positive">17.80</td><td class="snap-num positive">18.83</td></tr></tbody>
+    </table></div>
+    <p class="snapshot-note">前一交易日收盤；黃金、原油等期貨取同一交易日的官方結算價；匯率與美元指數取美股收盤（紐約 16:00）時點價格，都不含亞洲盤新交易日。殖利率單位為 %，紅漲綠跌；前一交易日當地休市的市場標示「休市」，不顯示日漲跌　均線數字紅色＝價格在該均線之上，綠色＝在之下。</p>
+  </section>
+<section class="snapshot-card margin-card">
+    <span class="eyebrow">台股籌碼 · 2026-11-27</span>
+    <div class="margin-sub">三大法人買賣超（億元，上市）</div>
+    <div class="margin-stats inst-stats"><div><div class="widget-label">外資及陸資</div><div class="widget-value"><span class="negative">-296.28 億</span></div></div><div><div class="widget-label">投信</div><div class="widget-value"><span class="positive">+85.21 億</span></div></div><div><div class="widget-label">自營商(自行買賣)</div><div class="widget-value"><span class="positive">+20.32 億</span></div></div></div>
+    <div class="margin-scroll"><table class="snapshot-table">
+      <thead><tr><th>日期</th><th>外資及陸資</th><th>投信</th><th>自營商(自行買賣)</th><th>三者合計</th></tr></thead>
+      <tbody><tr><td class="snap-name">11/27</td><td class="snap-num negative">-296.28</td><td class="snap-num positive">+85.21</td><td class="snap-num positive">+20.32</td><td class="snap-num negative">-190.76</td></tr><tr><td class="snap-name">11/26</td><td class="snap-num negative">-491.81</td><td class="snap-num positive">+212.13</td><td class="snap-num positive">+40.03</td><td class="snap-num negative">-239.65</td></tr><tr><td class="snap-name">11/25</td><td class="snap-num negative">-1236.55</td><td class="snap-num positive">+550.35</td><td class="snap-num negative">-73.63</td><td class="snap-num negative">-759.83</td></tr><tr><td class="snap-name">11/24</td><td class="snap-num negative">-503.90</td><td class="snap-num positive">+97.63</td><td class="snap-num positive">+15.86</td><td class="snap-num negative">-390.40</td></tr><tr><td class="snap-name">11/23</td><td class="snap-num negative">-289.48</td><td class="snap-num negative">-41.55</td><td class="snap-num negative">-28.99</td><td class="snap-num negative">-360.02</td></tr></tbody>
+    </table></div>
+    <p class="snapshot-note">外資及陸資不含外資自營商；自營商僅計自行買賣，不含避險</p>
+    <div class="margin-sub">信用交易</div>
+    <div class="margin-stats"><div><div class="widget-label">融資餘額</div><div class="widget-value">4301.72 億</div><div class="widget-sub negative">-43.12 億</div></div><div><div class="widget-label">全市場擔保維持率</div><div class="widget-value">168.71%</div><div class="widget-sub negative">-1.36%</div></div><div><div class="widget-label">追繳戶數</div><div class="widget-value">121 戶</div><div class="widget-sub ">-28</div></div><div><div class="widget-label">追繳金額</div><div class="widget-value">0.04 億</div></div><div><div class="widget-label">融資（張）</div><div class="widget-value">8,724,920</div><div class="widget-sub negative">-101,506</div></div><div><div class="widget-label">融券（張）</div><div class="widget-value">184,790</div><div class="widget-sub positive">+11,169</div></div><div><div class="widget-label">券資比</div><div class="widget-value">2.12%</div></div></div>
+    <div class="margin-sub">近 5 個交易日</div>
+    <div class="margin-scroll"><table class="snapshot-table">
+      <thead><tr><th>日期</th><th>加權指數</th><th>漲跌%</th><th>融資餘額(億)</th><th>增減(億)</th><th>全市場擔保維持率</th><th>追繳戶數</th><th>追繳金額(億)</th></tr></thead>
+      <tbody><tr><td class="snap-name">11/27</td><td class="snap-num">39,308.08</td><td class="snap-num positive">+0.40%</td><td class="snap-num">4301.72</td><td class="snap-num negative">-43.12</td><td class="snap-num">168.71%</td><td class="snap-num">121</td><td class="snap-num">0.04</td></tr><tr><td class="snap-name">11/26</td><td class="snap-num">39,151.81</td><td class="snap-num positive">+2.50%</td><td class="snap-num">4344.84</td><td class="snap-num positive">+3.46</td><td class="snap-num">170.07%</td><td class="snap-num">149</td><td class="snap-num">0.01</td></tr><tr><td class="snap-name">11/25</td><td class="snap-num">38,195.43</td><td class="snap-num negative">-4.80%</td><td class="snap-num">4341.38</td><td class="snap-num negative">-193.67</td><td class="snap-num">161.96%</td><td class="snap-num">201</td><td class="snap-num">0.44</td></tr><tr><td class="snap-name">11/24</td><td class="snap-num">40,122.35</td><td class="snap-num positive">+8.99%</td><td class="snap-num">4535.05</td><td class="snap-num positive">+196.98</td><td class="snap-num">172.39%</td><td class="snap-num">192</td><td class="snap-num">0.12</td></tr><tr><td class="snap-name">11/23</td><td class="snap-num">36,811.89</td><td class="snap-num positive">+2.16%</td><td class="snap-num">4338.08</td><td class="snap-num negative">-14.20</td><td class="snap-num">159.42%</td><td class="snap-num">2,677</td><td class="snap-num">2.60</td></tr></tbody>
+    </table></div>
+    <div class="margin-sub">ETF 融資融券（張）</div>
+    <table class="snapshot-table">
+      <thead><tr><th>ETF</th><th>融資（張）</th><th>增減</th><th>融券（張）</th><th>增減</th></tr></thead>
+      <tbody><tr><td class="snap-name">元大台灣50 <span class="margin-code">0050</span></td><td class="snap-num">57,281</td><td class="snap-num negative">-1,728</td><td class="snap-num">485</td><td class="snap-num negative">-41</td></tr><tr><td class="snap-name">元大台灣50正2 <span class="margin-code">00631L</span></td><td class="snap-num">410,812</td><td class="snap-num negative">-21,623</td><td class="snap-num">21,039</td><td class="snap-num positive">+3,923</td></tr><tr><td class="snap-name">群益臺灣加權正2 <span class="margin-code">00685L</span></td><td class="snap-num">343,675</td><td class="snap-num negative">-21,642</td><td class="snap-num">10,190</td><td class="snap-num negative">-267</td></tr></tbody>
+    </table>
+    <p class="margin-link"><a href="https://www.wantgoo.com/stock/margin-trading/exclude-etf/taiex" target="_blank" rel="noopener">玩股網：扣除 ETF 融資餘額與融資維持率 →</a></p>
+    <p class="snapshot-note">資料來源：臺灣證券交易所臺股儀表板；為前一交易日資料。融資餘額為上市（含 ETF）；擔保維持率、追繳為上市＋上櫃全市場；追繳戶數指整戶擔保維持率低於 130% 之戶數</p>
+  </section>
+<section class="digest-category">
+    <header class="category-header">
+      <h2 class="category-title">財經與總經重點</h2>
+      <span class="category-count">5</span>
+    </header>
+    <div class="brief-list"><article class="brief">
+    <div class="brief-head">
+      <span class="brief-source">Yahoo 股市 台股</span>
+      <span class="brief-rank high">重要度 8</span>
+    </div>
+    <h3 class="brief-title"><a href="https://tw.stock.yahoo.com/news/%E7%BE%8E%E8%82%A1%E4%B8%8A%E9%80%B1%E4%BA%94%E5%8F%8D%E5%BD%88-%E6%9C%89%E5%88%A9%E9%80%B1-%E5%8F%B0%E8%82%A1%E8%A1%A8%E7%8F%BE-231205251.html" target="_blank" rel="noopener noreferrer">美股感恩節後半天交易收漲，費半大漲 4.69%</a></h3>
+    <p class="brief-summary">感恩節後交易日只交易半天、成交量清淡，美股四大指數仍收高；費城半導體漲 4.69%、那斯達克漲 2.31%，台積電 ADR 漲 3.21%。報導認為此走勢有利週一台股表現。</p>
+  </article>
+<article class="brief">
+    <div class="brief-head">
+      <span class="brief-source">Bloomberg Markets</span>
+      <span class="brief-rank high">重要度 9</span>
+    </div>
+    <h3 class="brief-title"><a href="https://www.bloomberg.com/news/articles/2026-11-29/latest-oil-market-news-and-analysis-for-nov-30" target="_blank" rel="noopener noreferrer">油價有望月線首度下跌，中東供給回升引發過剩疑慮</a></h3>
+    <p class="brief-summary">Bloomberg 指油價將出現 6 月以來首度月線下跌，因中東供給恢復至接近伊朗戰爭前水準，年底前恐出現供過於求；CNBC 則提醒戰事可能打破過剩預期。Brent 收 90.34 美元。（多家報導）</p>
+  </article>
+<article class="brief">
+    <div class="brief-head">
+      <span class="brief-source">Yahoo 股市 台股</span>
+      <span class="brief-rank high">重要度 8</span>
+    </div>
+    <h3 class="brief-title"><a href="https://tw.stock.yahoo.com/news/%E7%8E%89%E5%B1%B1%E6%8A%95%E4%BF%A1%E7%A8%B1-%E8%A7%80%E6%9C%9B%E6%B0%A3%E6%B0%9B%E6%BF%83%E5%8E%9A-%E5%8F%B0%E8%82%A1%E7%9F%AD%E7%B7%9A%E6%9C%89%E5%A3%93-%E5%BE%85ai%E9%87%8D%E6%95%B4%E9%80%B2%E6%94%BB%E7%AF%80%E5%A5%8F-231055906.html" target="_blank" rel="noopener noreferrer">台股觀望氣氛濃，外資 11 月連續賣超</a></h3>
+    <p class="brief-summary">11 月 27 日加權指數收 39,308.08 點、漲 156.27 點，成交金額縮至 6,660.69 億元；外資當日賣超 296.28 億元，投信買超 85.21 億元。報導指外資 11 月已連續 10 個交易日賣超，短線觀望氣氛濃厚。</p>
+  </article>
+<article class="brief">
+    <div class="brief-head">
+      <span class="brief-source">OilPrice.com</span>
+      <span class="brief-rank mid">重要度 7</span>
+    </div>
+    <h3 class="brief-title"><a href="https://oilprice.com/Energy/Energy-General/Qatars-LNG-Recovery-Falls-Short-as-Winter-Gas-Demand-Rises.html" target="_blank" rel="noopener noreferrer">卡達 LNG 復原不及，冬季用氣需求升溫</a></h3>
+    <p class="brief-summary">波斯灣 LNG 出口仍受嚴重限制，衝擊亞洲與歐洲進口國，短期難有快速紓解；IEA 署長畢羅爾警告歐洲嚴冬可能推升能源價格。美國天然氣期貨收 3.49 美元。（多家報導）</p>
+  </article>
+<article class="brief">
+    <div class="brief-head">
+      <span class="brief-source">華爾街見聞</span>
+      <span class="brief-rank mid">重要度 7</span>
+    </div>
+    <h3 class="brief-title"><a href="https://wallstreetcn.com/articles/3786939" target="_blank" rel="noopener noreferrer">南韓擬擴大股市穩定基金，應對劇烈震盪</a></h3>
+    <p class="brief-summary">南韓五大金融集團擬將穩定基金承諾出資額各提高至 2 兆韓元，總規模由 10.76 兆韓元近乎倍增；Kospi 今年先暴漲 116% 後大幅回落，外資創紀錄撤出 1540 億美元，花旗預期基金最早 12 月入市。</p>
+  </article></div>
+  </section>
+<section class="digest-category">
+    <header class="category-header">
+      <h2 class="category-title">AI 與半導體重點</h2>
+      <span class="category-count">5</span>
+    </header>
+    <div class="brief-list"><article class="brief">
+    <div class="brief-head">
+      <span class="brief-source">經濟日報</span>
+      <span class="brief-rank high">重要度 8</span>
+    </div>
+    <h3 class="brief-title"><a href="https://money.udn.com/money/story/5612/9909663" target="_blank" rel="noopener noreferrer">輝達 GTC DC 本週登場，傳推貨櫃式 AI 運算系統</a></h3>
+    <p class="brief-summary">GTC DC 將於 11 月 30 日至 12 月 3 日在華盛頓舉行，聚焦 AI 基礎建設、算力需求與製造業擴張；業界傳輝達將力推 DSX POD，鴻海為主要協力廠並積極量產，是觀察 AI 需求能見度的窗口。</p>
+  </article>
+<article class="brief">
+    <div class="brief-head">
+      <span class="brief-source">中央社 財經</span>
+      <span class="brief-rank high">重要度 8</span>
+    </div>
+    <h3 class="brief-title"><a href="https://www.cna.com.tw/news/afe/202611290171.aspx" target="_blank" rel="noopener noreferrer">彭博追查 GB300 流入中國，技嘉稱合法合規</a></h3>
+    <p class="brief-summary">彭博追查輝達 GB300 AI 伺服器流入中國並點名技嘉；技嘉澄清該序列號為 2025 年底出貨馬來西亞客戶的樣本機，流程合法合規。事件使 AI 伺服器供應鏈的出口管制合規受到關注。</p>
+  </article>
+<article class="brief">
+    <div class="brief-head">
+      <span class="brief-source">經濟日報</span>
+      <span class="brief-rank mid">重要度 7</span>
+    </div>
+    <h3 class="brief-title"><a href="https://money.udn.com/money/story/5612/9909640" target="_blank" rel="noopener noreferrer">台積電最快 2029 年營收挑戰 3,000 億美元</a></h3>
+    <p class="brief-summary">業界推估台積電最快 2029 年挑戰年營收 3,000 億美元（約新台幣 9.9 兆元），動能來自 AI 多元應用，台灣、美國與日本廠區同步擴產；此為業界推估，並非公司財測。</p>
+  </article>
+<article class="brief">
+    <div class="brief-head">
+      <span class="brief-source">中央社 科技</span>
+      <span class="brief-rank mid">重要度 5</span>
+    </div>
+    <h3 class="brief-title"><a href="https://www.cna.com.tw/news/ait/202611290153.aspx" target="_blank" rel="noopener noreferrer">路透：三星展示人形機器人，擬 1 月 CES 發表</a></h3>
+    <p class="brief-summary">知情人士透露，三星 26 日向董事會展示人形機器人原型機，計畫明年 1 月對外發表，顯示三星在記憶體晶片與智慧手機之外尋求新成長動力。</p>
+  </article>
+<article class="brief">
+    <div class="brief-head">
+      <span class="brief-source">EE Times</span>
+      <span class="brief-rank mid">重要度 5</span>
+    </div>
+    <h3 class="brief-title"><a href="https://www.eetimes.com/penguin-revives-retired-ddr4-for-ai-servers/" target="_blank" rel="noopener noreferrer">Penguin 讓退役 DDR4 重返 AI 伺服器</a></h3>
+    <p class="brief-summary">超大規模雲端業者已在回收舊 DRAM，但企業重用 DDR4 的腳步較慢；Penguin 推動讓退役 DDR4 供 AI 伺服器擴充記憶體，凸顯 AI 伺服器的記憶體擴充需求。</p>
+  </article></div>
+  </section>
+<section class="digest-category">
+    <header class="category-header">
+      <h2 class="category-title">國際與地緣重點</h2>
+      <span class="category-count">3</span>
+    </header>
+    <div class="brief-list"><article class="brief">
+    <div class="brief-head">
+      <span class="brief-source">CNBC Energy</span>
+      <span class="brief-rank high">重要度 9</span>
+    </div>
+    <h3 class="brief-title"><a href="https://www.cnbc.com/2026/11/29/saudi-houthi-ras-isa-jeddah-hormuz-tanker.html" target="_blank" rel="noopener noreferrer">沙國聯軍空襲胡塞據點，胡塞揚言攻擊關鍵港口</a></h3>
+    <p class="brief-summary">沙國領軍聯盟空襲葉門胡塞控制的 Ras Isa 港，胡塞則宣稱攻擊沙國天然氣設施與吉達港；報導指美國與以色列 2 月發動的戰事仍在中東延燒，能源供給風險未除。（多家報導）</p>
+  </article>
+<article class="brief">
+    <div class="brief-head">
+      <span class="brief-source">CNBC</span>
+      <span class="brief-rank high">重要度 8</span>
+    </div>
+    <h3 class="brief-title"><a href="https://www.cnbc.com/2026/11/30/us-chip-curbs-china-ai-models.html" target="_blank" rel="noopener noreferrer">美國收緊晶片管制，中美 AI 差距恐擴大</a></h3>
+    <p class="brief-summary">報導指美國限制晶片取得並打擊模型蒸餾，可能使美中領先 AI 模型的差距在 2027 年前擴大；出口管制政策走向是半導體與 AI 供應鏈的重要觀察點。</p>
+  </article>
+<article class="brief">
+    <div class="brief-head">
+      <span class="brief-source">中央社 國際</span>
+      <span class="brief-rank mid">重要度 6</span>
+    </div>
+    <h3 class="brief-title"><a href="https://www.cna.com.tw/news/aopl/202611300007.aspx" target="_blank" rel="noopener noreferrer">西班牙總理桑傑士敗選，右翼陣營取得過半席次</a></h3>
+    <p class="brief-summary">保守派人民黨與極右派民聲黨在國會選舉合計取得絕對多數席次，總理桑傑士承認敗選；報導指極右翼閣員可能首度入閣，川普稱此結果為「好消息」。（多家報導）</p>
+  </article></div>
+  </section>
+<section class="editor-card">
+      <span class="eyebrow">編輯觀點</span>
+      <p class="editor-text">外資 11 月持續賣超、台股成交量縮減，月底資金面值得觀察；中東供給恢復與胡塞武裝攻擊並存，油價方向未明。另留意 11 月 30 日起輝達 GTC DC 的 AI 資本支出訊號，以及美債殖利率走勢。</p>
+    </section>
+<div class="keywords"><span class="keyword">#費城半導體</span><span class="keyword">#輝達 GTC DC</span><span class="keyword">#外資賣超</span><span class="keyword">#油價</span><span class="keyword">#胡塞武裝</span><span class="keyword">#美債殖利率</span><span class="keyword">#南韓穩定基金</span><span class="keyword">#出口管制</span></div>
+  </section>
+  <section class="panel" data-panel="trading"><section class="trading-overview-card">
+    <span class="eyebrow">技術面總覽</span>
+    <p class="overview-text trading-overview-text">全球指數同步反彈，S&amp;P 500 漲 1.6%、那斯達克漲 2.31%、費半漲 4.69%，但多數仍低於 SMA50 與 SMA100，RSI 多落在 41 至 50 之間，屬於跌深反彈而非趨勢翻轉。台股加權指數漲 0.4%、5 日漲 9.09%，仍低於 SMA20（40,861）；台積電出現 MACD 黃金交叉，鴻海、聯發科同樣處於均線下方整理。AI 與半導體族群中，美光單日漲 7.6%，Sandisk 則跌 9.57% 且 RSI 降至 26.8 超賣；輝達、超微與博通均在均線下方。追蹤 ETF 方面，SOXX、PSI 隨半導體反彈，金礦股 GDX 單日大漲 7.16%。商品端，Brent 報 90.34、WTI 報 82.99，XLE 站在 SMA200 之上；黃金 RSI 37、銅 RSI 32.8，均偏弱。利率方面，10 年期殖利率 4.94%、30 年期 5.33%，高於 3 個月期的 4.15%，曲線仍呈正斜率，殖利率走高對成長股估值構成壓力。VIX 單日下降 11.16% 至 23.81；美元指數 104.03 逼近 52 週高點，美元兌新台幣 32.93、兌日圓 159.56，均處於相對高檔。</p>
+  </section>
+
+  <section class="trading-watchlist">
+    <h2 class="category-title trading-section-title">今日技術面焦點</h2>
+    <div class="trading-picks">
+      <article class="trading-pick stance-bull">
+    <header class="pick-head">
+      <div class="pick-symbol-block">
+        <span class="pick-symbol">DX-Y.NYB</span>
+        <span class="pick-name">美元指數 DXY</span>
+      </div>
+      <span class="pick-stance pick-stance-bull">偏上行</span>
+    </header>
+    <p class="pick-rationale">美元指數報 104.03，位於 SMA20（102.93）、SMA50（102.21）與 SMA200（100.15）之上，呈多頭排列。RSI14 為 64.6，動能偏強但未達超買。MACD 0.5917 高於訊號線 0.5335，距 52 週高點僅 -0.48%，技術面維持偏強格局。</p>
+  </article>
+<article class="trading-pick stance-bull">
+    <header class="pick-head">
+      <div class="pick-symbol-block">
+        <span class="pick-symbol">^BSESN</span>
+        <span class="pick-name">印度 SENSEX</span>
+      </div>
+      <span class="pick-stance pick-stance-bull">偏上行</span>
+    </header>
+    <p class="pick-rationale">SENSEX 報 83,339.26，高於 SMA20（80,650）、SMA50（76,293）與 SMA200（77,104），距 52 週高點僅 -3.27%。RSI14 為 67.3，動能偏強但尚未進入超買區。MACD 2,300.32 高於訊號線 2,181.08，趨勢結構仍偏多，但單日回落 1.17%。</p>
+  </article>
+<article class="trading-pick stance-neutral">
+    <header class="pick-head">
+      <div class="pick-symbol-block">
+        <span class="pick-symbol">2330.TW</span>
+        <span class="pick-name">台積電</span>
+      </div>
+      <span class="pick-stance pick-stance-neutral">中性</span>
+    </header>
+    <p class="pick-rationale">台積電收 2,180 元，5 日漲幅 9%，並出現 MACD 黃金交叉（-65.91 對 -67.50）。但股價仍低於 SMA20（2,213）與 SMA200（2,239.53），SMA50 下穿 SMA100。RSI14 為 45.4，反彈與中期偏弱訊號並存，技術面偏中性。</p>
+  </article>
+<article class="trading-pick stance-neutral">
+    <header class="pick-head">
+      <div class="pick-symbol-block">
+        <span class="pick-symbol">^GSPC</span>
+        <span class="pick-name">S&amp;P 500</span>
+      </div>
+      <span class="pick-stance pick-stance-neutral">中性</span>
+    </header>
+    <p class="pick-rationale">S&amp;P 500 單日反彈 1.6% 至 7,297.49，但仍低於 SMA20（7,402）、SMA50（7,596）與 SMA200（7,354）。RSI14 為 44.9，MACD -122.41 低於訊號線 -106.44，且 SMA50 下穿 SMA100。反彈尚未扭轉均線結構，整體偏中性。</p>
+  </article>
+<article class="trading-pick stance-bear">
+    <header class="pick-head">
+      <div class="pick-symbol-block">
+        <span class="pick-symbol">NVDA</span>
+        <span class="pick-name">輝達 NVIDIA</span>
+      </div>
+      <span class="pick-stance pick-stance-bear">偏下行</span>
+    </header>
+    <p class="pick-rationale">輝達報 150.49，遠低於 SMA20（169.32）、SMA50（202.28）與 SMA200（202.68），SMA50 已下穿 SMA100 與 SMA200，形成死亡交叉與空頭排列。RSI14 為 38.1，MACD -16.36 略低於訊號線 -16.27，距 52 週高點 -38.16%，趨勢結構偏弱。</p>
+  </article>
+<article class="trading-pick stance-bear">
+    <header class="pick-head">
+      <div class="pick-symbol-block">
+        <span class="pick-symbol">SNDK</span>
+        <span class="pick-name">Sandisk</span>
+      </div>
+      <span class="pick-stance pick-stance-bear">偏下行</span>
+    </header>
+    <p class="pick-rationale">Sandisk 單日下跌 9.57%、5 日下跌 22.84%，報 85.36，遠低於 SMA20（123.09）與 SMA50（168.31），距 52 週高點 -71%。RSI14 為 26.8，進入超賣區。MACD -21.70 低於訊號線 -20.56，超賣雖可能引發技術性反彈，但下行動能仍明顯。</p>
+  </article>
+    </div>
+  </section>
+
+  <section class="trading-tickers">
+    <h2 class="category-title trading-section-title">全部標的</h2>
+    <nav class="trading-group-tabs"><button class="trading-group-tab active" data-group="index">全球指數<span class="count">12</span></button><button class="trading-group-tab" data-group="taiwan">台股<span class="count">7</span></button><button class="trading-group-tab" data-group="ai-semi">AI 與半導體<span class="count">12</span></button><button class="trading-group-tab" data-group="etf">追蹤 ETF<span class="count">12</span></button><button class="trading-group-tab" data-group="commodity">商品<span class="count">6</span></button><button class="trading-group-tab" data-group="rates-fx">利率與匯率<span class="count">9</span></button></nav>
+    <div class="trading-group-contents"><div class="trading-group-content active" data-group="index">
+      
+      <article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">^GSPC</h3>
+        <p class="ticker-name">S&amp;P 500</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">7,297.49</span>
+        <span class="ticker-pct positive">+1.60%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="positive">+1.70%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-7.0%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">44.9</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-neutral">中性</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">7,401.97</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">7,595.72</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">7,605.41</dd></div>
+      <div><dt>SMA200</dt><dd class="negative">7,354.27</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-122.412 / -106.439</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bear">SMA50 下穿 SMA100（中期下行訊號） <span class="signal-age">(2 天前)</span></span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">^IXIC</h3>
+        <p class="ticker-name">那斯達克綜合</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">24,129.50</span>
+        <span class="ticker-pct positive">+2.31%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="positive">+1.05%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-13.0%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">43.8</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-neutral">中性</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">24,609.76</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">25,932.91</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">25,999.09</dd></div>
+      <div><dt>SMA200</dt><dd class="negative">25,172.96</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-636.124 / -594.340</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bear">SMA50 下穿 SMA100（中期下行訊號） <span class="signal-age">(2 天前)</span></span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">^DJI</h3>
+        <p class="ticker-name">道瓊工業</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">50,774.94</span>
+        <span class="ticker-pct positive">+1.18%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="positive">+3.42%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-7.3%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">47.7</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-neutral">中性</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">51,192.04</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">51,562.06</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">52,229.88</dd></div>
+      <div><dt>SMA200</dt><dd class="negative">50,776.46</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-576.204 / -462.131</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bear">SMA20 下穿 SMA50（短線下行訊號） <span class="signal-age">(4 天前)</span></span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">^SOX</h3>
+        <p class="ticker-name">費城半導體</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">9,186.71</span>
+        <span class="ticker-pct positive">+4.69%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="negative">-2.47%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-37.3%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">42.1</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-neutral">中性</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">9,732.68</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">11,159.39</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">11,500.87</dd></div>
+      <div><dt>SMA200</dt><dd class="negative">10,940.08</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-595.714 / -566.133</dd></div>
+    </dl>
+    
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">^RUT</h3>
+        <p class="ticker-name">羅素 2000</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">2,750.30</span>
+        <span class="ticker-pct positive">+1.71%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="positive">+3.59%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-10.4%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">49.9</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-bearish">空頭</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">2,753.71</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">2,785.58</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">2,878.74</dd></div>
+      <div><dt>SMA200</dt><dd class="negative">2,813.81</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-31.984 / -29.448</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bear">死亡交叉 SMA50 下穿 SMA200（長期下行訊號） <span class="signal-age">(6 天前)</span></span><span class="signal-pill tone-bear">空頭排列</span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">^TWII</h3>
+        <p class="ticker-name">台股加權指數</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">39,308.08</span>
+        <span class="ticker-pct positive">+0.40%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="positive">+9.09%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-21.3%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">42.2</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-neutral">中性</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">40,861.38</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">44,835.64</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">44,919.65</dd></div>
+      <div><dt>SMA200</dt><dd class="negative">41,698.61</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-1,886.888 / -1,857.458</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bear">SMA50 下穿 SMA100（中期下行訊號） <span class="signal-age">(1 天前)</span></span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">^N225</h3>
+        <p class="ticker-name">日經 225</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">58,711.11</span>
+        <span class="ticker-pct positive">+2.11%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="negative">-1.23%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-19.4%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">43.4</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-neutral">中性</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">59,973.61</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">63,468.68</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">64,859.73</dd></div>
+      <div><dt>SMA200</dt><dd class="negative">62,357.35</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-1,676.931 / -1,651.535</dd></div>
+    </dl>
+    
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">^KS11</h3>
+        <p class="ticker-name">韓國綜合</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">4,915.68</span>
+        <span class="ticker-pct positive">+4.34%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="positive">+0.94%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-47.6%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">41.2</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-bearish">空頭</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">5,154.25</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">5,853.42</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">6,316.88</dd></div>
+      <div><dt>SMA200</dt><dd class="negative">6,516.85</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-290.679 / -294.554</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bull">MACD 黃金交叉 <span class="signal-age">(今天)</span></span><span class="signal-pill tone-bear">空頭排列</span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">^HSI</h3>
+        <p class="ticker-name">恒生指數</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">22,694.77</span>
+        <span class="ticker-pct positive">+2.11%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="positive">+1.27%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-19.1%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">41.2</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-bearish">空頭</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">23,419.30</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">23,810.12</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">24,545.44</dd></div>
+      <div><dt>SMA200</dt><dd class="negative">25,002.82</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-450.108 / -331.489</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bear">空頭排列</span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">^STOXX50E</h3>
+        <p class="ticker-name">歐洲 STOXX 50</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">6,089.20</span>
+        <span class="ticker-pct positive">+1.24%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="positive">+2.48%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-7.4%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">46.7</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-neutral">中性</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">6,181.66</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">6,195.96</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">6,286.80</dd></div>
+      <div><dt>SMA200</dt><dd class="negative">6,129.26</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-55.796 / -31.240</dd></div>
+    </dl>
+    
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">^STOXX</h3>
+        <p class="ticker-name">歐洲 STOXX 600</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">643.85</span>
+        <span class="ticker-pct positive">+1.08%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="positive">+2.91%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-3.4%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">50.1</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-bullish">多頭</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">647.97</dd></div>
+      <div><dt>SMA50</dt><dd class="positive">642.00</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">645.24</dd></div>
+      <div><dt>SMA200</dt><dd class="positive">631.11</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-2.626 / -0.551</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bull">站上 SMA200（長期上行訊號） <span class="signal-age">(1 天前)</span></span><span class="signal-pill tone-bull">多頭排列</span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">^BSESN</h3>
+        <p class="ticker-name">印度 SENSEX</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">83,339.26</span>
+        <span class="ticker-pct negative">-1.17%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="positive">+0.38%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-3.3%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">67.3</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-neutral">中性</dd></div>
+      <div><dt>SMA20</dt><dd class="positive">80,650.13</dd></div>
+      <div><dt>SMA50</dt><dd class="positive">76,293.26</dd></div>
+      <div><dt>SMA100</dt><dd class="positive">76,776.05</dd></div>
+      <div><dt>SMA200</dt><dd class="positive">77,103.52</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>2,300.324 / 2,181.082</dd></div>
+    </dl>
+    
+  </article>
+    </div><div class="trading-group-content" data-group="taiwan">
+      
+      <article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">2330.TW</h3>
+        <p class="ticker-name">台積電</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">NT$2,180.00</span>
+        <span class="ticker-pct positive">+1.63%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="positive">+9.00%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-15.8%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">45.4</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-neutral">中性</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">2,213.00</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">2,361.80</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">2,377.25</dd></div>
+      <div><dt>SMA200</dt><dd class="negative">2,239.53</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-65.909 / -67.504</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bear">SMA50 下穿 SMA100（中期下行訊號） <span class="signal-age">(5 天前)</span></span><span class="signal-pill tone-bull">MACD 黃金交叉 <span class="signal-age">(今天)</span></span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">2317.TW</h3>
+        <p class="ticker-name">鴻海</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">NT$219.00</span>
+        <span class="ticker-pct positive">+1.15%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="positive">+4.29%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-30.3%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">44.3</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-neutral">中性</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">228.15</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">240.21</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">244.53</dd></div>
+      <div><dt>SMA200</dt><dd class="negative">239.24</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-8.042 / -7.212</dd></div>
+    </dl>
+    
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">2454.TW</h3>
+        <p class="ticker-name">聯發科</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">NT$3,680.00</span>
+        <span class="ticker-pct negative">-0.67%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="positive">+9.85%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-32.8%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">45.7</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-neutral">中性</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">3,756.75</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">4,240.90</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">4,096.55</dd></div>
+      <div><dt>SMA200</dt><dd class="positive">3,442.05</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-121.066 / -137.311</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bull">站上 SMA200（長期上行訊號） <span class="signal-age">(4 天前)</span></span><span class="signal-pill tone-bull">MACD 黃金交叉 <span class="signal-age">(4 天前)</span></span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">2308.TW</h3>
+        <p class="ticker-name">台達電</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">NT$1,125.00</span>
+        <span class="ticker-pct positive">+0.45%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="positive">+25.00%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-56.5%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">42.6</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-bearish">空頭</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">1,137.50</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">1,505.00</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">1,637.70</dd></div>
+      <div><dt>SMA200</dt><dd class="negative">1,723.80</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-124.263 / -144.966</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bull">MACD 黃金交叉 <span class="signal-age">(2 天前)</span></span><span class="signal-pill tone-bear">空頭排列</span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">2382.TW</h3>
+        <p class="ticker-name">廣達</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">NT$278.00</span>
+        <span class="ticker-pct negative">-1.07%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="positive">+10.32%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-36.5%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">45.5</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-bearish">空頭</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">281.82</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">310.64</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">321.19</dd></div>
+      <div><dt>SMA200</dt><dd class="negative">320.94</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-12.352 / -14.007</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bear">死亡交叉 SMA50 下穿 SMA200（長期下行訊號） <span class="signal-age">(7 天前)</span></span><span class="signal-pill tone-bull">MACD 黃金交叉 <span class="signal-age">(1 天前)</span></span><span class="signal-pill tone-bear">空頭排列</span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">3711.TW</h3>
+        <p class="ticker-name">日月光投控</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">NT$514.00</span>
+        <span class="ticker-pct positive">+0.59%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="positive">+12.47%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-32.8%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">42.5</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-neutral">中性</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">554.35</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">633.42</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">622.51</dd></div>
+      <div><dt>SMA200</dt><dd class="negative">545.05</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-40.121 / -38.205</dd></div>
+    </dl>
+    
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">0050.TW</h3>
+        <p class="ticker-name">元大台灣50</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">NT$92.40</span>
+        <span class="ticker-pct negative">-0.48%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="positive">+9.41%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-20.8%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">43.0</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-neutral">中性</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">95.77</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">104.60</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">104.58</dd></div>
+      <div><dt>SMA200</dt><dd class="negative">96.72</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-3.959 / -3.961</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bull">MACD 黃金交叉 <span class="signal-age">(今天)</span></span></div>
+  </article>
+    </div><div class="trading-group-content" data-group="ai-semi">
+      
+      <article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">NVDA</h3>
+        <p class="ticker-name">輝達 NVIDIA</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">$150.49</span>
+        <span class="ticker-pct positive">+0.80%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="positive">+3.09%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-38.2%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">38.1</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-bearish">空頭</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">169.32</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">202.28</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">208.08</dd></div>
+      <div><dt>SMA200</dt><dd class="negative">202.68</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-16.359 / -16.268</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bear">SMA50 下穿 SMA100（中期下行訊號） <span class="signal-age">(6 天前)</span></span><span class="signal-pill tone-bear">死亡交叉 SMA50 下穿 SMA200（長期下行訊號） <span class="signal-age">(今天)</span></span><span class="signal-pill tone-bear">空頭排列</span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">TSM</h3>
+        <p class="ticker-name">台積電 ADR</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">$353.34</span>
+        <span class="ticker-pct positive">+3.21%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="positive">+0.36%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-27.5%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">42.2</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-neutral">中性</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">375.58</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">416.72</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">417.07</dd></div>
+      <div><dt>SMA200</dt><dd class="negative">403.41</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-19.981 / -18.079</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bear">SMA50 下穿 SMA100（中期下行訊號） <span class="signal-age">(今天)</span></span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">AVGO</h3>
+        <p class="ticker-name">博通 Broadcom</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">$312.34</span>
+        <span class="ticker-pct positive">+3.82%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="negative">-9.90%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-36.9%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">44.7</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-bearish">空頭</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">325.36</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">339.85</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">360.24</dd></div>
+      <div><dt>SMA200</dt><dd class="negative">367.16</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-7.616 / -4.933</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bear">MACD 死亡交叉 <span class="signal-age">(3 天前)</span></span><span class="signal-pill tone-bear">空頭排列</span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">AMD</h3>
+        <p class="ticker-name">超微 AMD</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">$424.54</span>
+        <span class="ticker-pct positive">+4.56%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="negative">-13.22%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-35.5%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">40.8</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-neutral">中性</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">482.13</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">545.94</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">520.76</dd></div>
+      <div><dt>SMA200</dt><dd class="negative">434.01</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-29.578 / -20.641</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bear">跌破 SMA200（長期下行訊號） <span class="signal-age">(2 天前)</span></span><span class="signal-pill tone-bear">MACD 死亡交叉 <span class="signal-age">(4 天前)</span></span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">ASML</h3>
+        <p class="ticker-name">艾司摩爾 ASML</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">$1,325.82</span>
+        <span class="ticker-pct positive">+1.75%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="negative">-2.24%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-33.7%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">38.4</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-neutral">中性</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">1,431.30</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">1,603.75</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">1,664.19</dd></div>
+      <div><dt>SMA200</dt><dd class="negative">1,599.79</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-80.770 / -74.648</dd></div>
+    </dl>
+    
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">MU</h3>
+        <p class="ticker-name">美光 Micron</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">$646.95</span>
+        <span class="ticker-pct positive">+7.60%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="negative">-6.30%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-48.5%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">40.3</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-neutral">中性</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">728.44</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">888.86</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">907.82</dd></div>
+      <div><dt>SMA200</dt><dd class="negative">777.66</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-70.387 / -65.480</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bear">SMA50 下穿 SMA100（中期下行訊號） <span class="signal-age">(8 天前)</span></span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">SNDK</h3>
+        <p class="ticker-name">Sandisk</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">$85.36</span>
+        <span class="ticker-pct negative">-9.57%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="negative">-22.84%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-71.0%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-oversold">26.8</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-neutral">中性</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">123.09</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">168.31</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">179.02</dd></div>
+      <div><dt>SMA200</dt><dd class="negative">160.76</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-21.704 / -20.558</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-caution">RSI 超賣</span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">MSFT</h3>
+        <p class="ticker-name">微軟 Microsoft</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">$492.85</span>
+        <span class="ticker-pct positive">+0.60%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="negative">-1.09%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-11.9%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">40.4</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-neutral">中性</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">515.27</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">519.45</dd></div>
+      <div><dt>SMA100</dt><dd class="positive">490.97</dd></div>
+      <div><dt>SMA200</dt><dd class="positive">445.33</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-8.924 / -5.211</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bear">SMA20 下穿 SMA50（短線下行訊號） <span class="signal-age">(2 天前)</span></span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">GOOGL</h3>
+        <p class="ticker-name">Alphabet</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">$274.96</span>
+        <span class="ticker-pct positive">+0.68%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="positive">+0.84%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-32.7%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">38.3</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-bearish">空頭</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">282.61</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">316.79</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">331.28</dd></div>
+      <div><dt>SMA200</dt><dd class="negative">336.14</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-11.700 / -12.484</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bull">MACD 黃金交叉 <span class="signal-age">(3 天前)</span></span><span class="signal-pill tone-bear">空頭排列</span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">AMZN</h3>
+        <p class="ticker-name">亞馬遜 Amazon</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">$254.12</span>
+        <span class="ticker-pct positive">+3.96%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="negative">-1.26%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-11.5%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">48.6</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-neutral">中性</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">257.70</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">255.17</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">255.44</dd></div>
+      <div><dt>SMA200</dt><dd class="positive">246.03</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-1.013 / 0.522</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bear">SMA50 下穿 SMA100（中期下行訊號） <span class="signal-age">(4 天前)</span></span><span class="signal-pill tone-bull">站上 SMA200（長期上行訊號） <span class="signal-age">(今天)</span></span><span class="signal-pill tone-bear">MACD 死亡交叉 <span class="signal-age">(4 天前)</span></span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">META</h3>
+        <p class="ticker-name">Meta</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">$628.96</span>
+        <span class="ticker-pct positive">+3.13%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="positive">+5.49%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-19.3%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">50.3</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-neutral">中性</dd></div>
+      <div><dt>SMA20</dt><dd class="positive">615.49</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">671.35</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">639.02</dd></div>
+      <div><dt>SMA200</dt><dd class="positive">627.33</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-15.267 / -17.465</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bull">站上 SMA200（長期上行訊號） <span class="signal-age">(今天)</span></span><span class="signal-pill tone-bull">MACD 黃金交叉 <span class="signal-age">(今天)</span></span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">ORCL</h3>
+        <p class="ticker-name">甲骨文 Oracle</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">$107.13</span>
+        <span class="ticker-pct positive">+3.13%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="negative">-3.11%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-57.2%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">40.6</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-bearish">空頭</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">117.18</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">129.24</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">135.09</dd></div>
+      <div><dt>SMA200</dt><dd class="negative">152.19</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-6.619 / -5.760</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bear">空頭排列</span></div>
+  </article>
+    </div><div class="trading-group-content" data-group="etf">
+      
+      <article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">SOXX</h3>
+        <p class="ticker-name">SOXX 半導體</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">$134.07</span>
+        <span class="ticker-pct positive">+4.76%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="negative">-2.81%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-38.7%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">41.6</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-neutral">中性</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">142.59</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">165.28</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">170.42</dd></div>
+      <div><dt>SMA200</dt><dd class="negative">161.27</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-9.267 / -8.820</dd></div>
+    </dl>
+    
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">PSI</h3>
+        <p class="ticker-name">PSI 半導體動能</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">$100.88</span>
+        <span class="ticker-pct positive">+4.95%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="negative">-4.48%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-46.7%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">41.7</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-bearish">空頭</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">108.29</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">127.85</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">134.69</dd></div>
+      <div><dt>SMA200</dt><dd class="negative">131.89</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-7.667 / -7.311</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bear">死亡交叉 SMA50 下穿 SMA200（長期下行訊號） <span class="signal-age">(5 天前)</span></span><span class="signal-pill tone-bear">MACD 死亡交叉 <span class="signal-age">(4 天前)</span></span><span class="signal-pill tone-bear">空頭排列</span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">IGV</h3>
+        <p class="ticker-name">IGV 軟體</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">$97.53</span>
+        <span class="ticker-pct positive">+2.64%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="positive">+1.49%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-14.2%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">44.1</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-neutral">中性</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">98.98</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">104.68</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">102.24</dd></div>
+      <div><dt>SMA200</dt><dd class="positive">94.66</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-2.855 / -2.708</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bull">站上 SMA200（長期上行訊號） <span class="signal-age">(3 天前)</span></span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">EWY</h3>
+        <p class="ticker-name">EWY 南韓</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">$135.86</span>
+        <span class="ticker-pct positive">+5.16%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="positive">+0.94%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-38.5%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">44.2</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-bearish">空頭</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">139.78</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">159.39</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">166.43</dd></div>
+      <div><dt>SMA200</dt><dd class="negative">164.44</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-7.591 / -7.922</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bear">死亡交叉 SMA50 下穿 SMA200（長期下行訊號） <span class="signal-age">(5 天前)</span></span><span class="signal-pill tone-bull">MACD 黃金交叉 <span class="signal-age">(今天)</span></span><span class="signal-pill tone-bear">空頭排列</span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">EMXC</h3>
+        <p class="ticker-name">EMXC 新興市場(除中國)</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">$84.80</span>
+        <span class="ticker-pct positive">+3.05%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="positive">+2.33%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-20.8%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">44.8</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-neutral">中性</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">86.19</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">92.85</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">94.43</dd></div>
+      <div><dt>SMA200</dt><dd class="negative">92.40</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-2.794 / -2.795</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bull">MACD 黃金交叉 <span class="signal-age">(今天)</span></span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">GDX</h3>
+        <p class="ticker-name">GDX 金礦股</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">$79.18</span>
+        <span class="ticker-pct positive">+7.16%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="positive">+9.97%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-32.4%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">49.1</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-bearish">空頭</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">79.47</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">84.34</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">85.96</dd></div>
+      <div><dt>SMA200</dt><dd class="negative">88.50</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-3.122 / -2.842</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bear">SMA50 下穿 SMA100（中期下行訊號） <span class="signal-age">(4 天前)</span></span><span class="signal-pill tone-bear">空頭排列</span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">XLE</h3>
+        <p class="ticker-name">XLE 能源</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">$61.67</span>
+        <span class="ticker-pct positive">+1.26%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="positive">+1.28%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-12.1%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">42.7</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-neutral">中性</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">63.01</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">64.37</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">62.68</dd></div>
+      <div><dt>SMA200</dt><dd class="positive">59.87</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-1.285 / -1.064</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bear">SMA20 下穿 SMA50（短線下行訊號） <span class="signal-age">(4 天前)</span></span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">OIH</h3>
+        <p class="ticker-name">OIH 油服</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">$356.25</span>
+        <span class="ticker-pct positive">+2.72%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="positive">+3.05%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-22.4%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">46.0</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-bearish">空頭</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">360.46</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">378.49</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">390.17</dd></div>
+      <div><dt>SMA200</dt><dd class="negative">398.38</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-11.409 / -10.950</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bear">空頭排列</span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">CRAK</h3>
+        <p class="ticker-name">CRAK 煉油</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">$52.75</span>
+        <span class="ticker-pct positive">+2.53%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="negative">-1.73%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-22.8%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">30.2</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-neutral">中性</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">56.12</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">61.41</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">59.81</dd></div>
+      <div><dt>SMA200</dt><dd class="negative">53.74</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-2.782 / -2.490</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bear">跌破 SMA200（長期下行訊號） <span class="signal-age">(4 天前)</span></span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">XME</h3>
+        <p class="ticker-name">XME 金屬採礦</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">$88.50</span>
+        <span class="ticker-pct positive">+4.25%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="positive">+3.65%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-34.8%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">43.4</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-bearish">空頭</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">91.36</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">98.86</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">104.84</dd></div>
+      <div><dt>SMA200</dt><dd class="negative">110.00</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-4.256 / -4.037</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bear">空頭排列</span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">MOO</h3>
+        <p class="ticker-name">MOO 農業</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">$81.01</span>
+        <span class="ticker-pct positive">+1.48%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="positive">+1.82%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-9.3%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">48.3</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-bearish">空頭</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">81.76</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">81.87</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">82.75</dd></div>
+      <div><dt>SMA200</dt><dd class="negative">82.41</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-0.689 / -0.440</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bear">SMA50 下穿 SMA100（中期下行訊號） <span class="signal-age">(6 天前)</span></span><span class="signal-pill tone-bear">死亡交叉 SMA50 下穿 SMA200（長期下行訊號） <span class="signal-age">(4 天前)</span></span><span class="signal-pill tone-bear">空頭排列</span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">FLOT</h3>
+        <p class="ticker-name">FLOT 浮動利率債</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">$50.99</span>
+        <span class="ticker-pct positive">+0.04%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="positive">+0.16%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-0.2%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">60.5</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-bullish">多頭</dd></div>
+      <div><dt>SMA20</dt><dd class="positive">50.91</dd></div>
+      <div><dt>SMA50</dt><dd class="positive">50.95</dd></div>
+      <div><dt>SMA100</dt><dd class="positive">50.96</dd></div>
+      <div><dt>SMA200</dt><dd class="positive">50.95</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>0.007 / -0.006</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bull">站上 SMA200（長期上行訊號） <span class="signal-age">(3 天前)</span></span><span class="signal-pill tone-bull">接近 52 週高點</span><span class="signal-pill tone-bull">多頭排列</span></div>
+  </article>
+    </div><div class="trading-group-content" data-group="commodity">
+      
+      <article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">BZ=F</h3>
+        <p class="ticker-name">Brent 原油</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">$90.34</span>
+        <span class="ticker-pct negative">-0.43%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="positive">+0.38%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-28.4%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">46.2</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-neutral">中性</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">95.93</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">102.27</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">96.73</dd></div>
+      <div><dt>SMA200</dt><dd class="negative">95.08</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-3.175 / -3.324</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bull">站上 SMA200（長期上行訊號） <span class="signal-age">(今天)</span></span><span class="signal-pill tone-bull">MACD 黃金交叉 <span class="signal-age">(今天)</span></span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">CL=F</h3>
+        <p class="ticker-name">WTI 原油</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">$82.99</span>
+        <span class="ticker-pct negative">-1.36%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="negative">-0.11%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-30.5%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">39.2</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-neutral">中性</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">87.70</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">92.50</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">89.17</dd></div>
+      <div><dt>SMA200</dt><dd class="negative">88.66</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-3.408 / -3.019</dd></div>
+    </dl>
+    
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">NG=F</h3>
+        <p class="ticker-name">美國天然氣</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">$3.49</span>
+        <span class="ticker-pct negative">-5.06%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="positive">+7.46%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-55.4%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">61.0</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-bullish">多頭</dd></div>
+      <div><dt>SMA20</dt><dd class="positive">3.17</dd></div>
+      <div><dt>SMA50</dt><dd class="positive">3.08</dd></div>
+      <div><dt>SMA100</dt><dd class="positive">2.95</dd></div>
+      <div><dt>SMA200</dt><dd class="positive">2.97</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>0.101 / 0.080</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bull">SMA20 上穿 SMA50（短線上行訊號） <span class="signal-age">(4 天前)</span></span><span class="signal-pill tone-bull">多頭排列</span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">GC=F</h3>
+        <p class="ticker-name">黃金</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">$3,668.10</span>
+        <span class="ticker-pct positive">+1.82%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="positive">+0.18%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-34.3%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">37.0</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-bearish">空頭</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">3,851.79</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">4,049.20</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">4,184.38</dd></div>
+      <div><dt>SMA200</dt><dd class="negative">4,415.68</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-141.516 / -115.695</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bear">空頭排列</span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">SI=F</h3>
+        <p class="ticker-name">白銀</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">$43.70</span>
+        <span class="ticker-pct positive">+5.65%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="negative">-0.29%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-64.0%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">36.2</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-bearish">空頭</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">47.58</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">54.59</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">58.70</dd></div>
+      <div><dt>SMA200</dt><dd class="negative">66.73</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-3.787 / -3.372</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bear">空頭排列</span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">HG=F</h3>
+        <p class="ticker-name">銅</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">$5.60</span>
+        <span class="ticker-pct positive">+2.08%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="negative">-0.11%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-18.0%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">32.8</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-neutral">中性</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">6.00</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">6.35</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">6.42</dd></div>
+      <div><dt>SMA200</dt><dd class="negative">6.21</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-0.278 / -0.216</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bear">SMA50 下穿 SMA100（中期下行訊號） <span class="signal-age">(5 天前)</span></span></div>
+  </article>
+    </div><div class="trading-group-content" data-group="rates-fx">
+      
+      <article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">^IRX</h3>
+        <p class="ticker-name">美國 3 個月國庫券殖利率 (%)</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">4.15</span>
+        <span class="ticker-pct negative">-0.05%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="positive">+0.14%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-0.5%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">64.4</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-bullish">多頭</dd></div>
+      <div><dt>SMA20</dt><dd class="positive">4.09</dd></div>
+      <div><dt>SMA50</dt><dd class="positive">4.06</dd></div>
+      <div><dt>SMA100</dt><dd class="positive">3.90</dd></div>
+      <div><dt>SMA200</dt><dd class="positive">3.76</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>0.037 / 0.033</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bull">接近 52 週高點</span><span class="signal-pill tone-bull">多頭排列</span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">^FVX</h3>
+        <p class="ticker-name">美國 5 年期公債殖利率 (%)</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">4.75</span>
+        <span class="ticker-pct positive">+1.85%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="negative">-2.47%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-7.9%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">46.1</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-neutral">中性</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">4.77</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">4.88</dd></div>
+      <div><dt>SMA100</dt><dd class="positive">4.66</dd></div>
+      <div><dt>SMA200</dt><dd class="positive">4.33</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-0.027 / -0.015</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bear">MACD 死亡交叉 <span class="signal-age">(3 天前)</span></span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">^TNX</h3>
+        <p class="ticker-name">美國 10 年期公債殖利率 (%)</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">4.94</span>
+        <span class="ticker-pct positive">+1.82%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="negative">-2.30%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-8.0%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">45.5</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-neutral">中性</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">4.97</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">5.07</dd></div>
+      <div><dt>SMA100</dt><dd class="positive">4.89</dd></div>
+      <div><dt>SMA200</dt><dd class="positive">4.62</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-0.029 / -0.017</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bear">MACD 死亡交叉 <span class="signal-age">(3 天前)</span></span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">^TYX</h3>
+        <p class="ticker-name">美國 30 年期公債殖利率 (%)</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">5.33</span>
+        <span class="ticker-pct positive">+1.72%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="negative">-1.41%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-7.1%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">46.8</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-neutral">中性</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">5.34</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">5.42</dd></div>
+      <div><dt>SMA100</dt><dd class="positive">5.32</dd></div>
+      <div><dt>SMA200</dt><dd class="positive">5.11</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-0.022 / -0.015</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bear">MACD 死亡交叉 <span class="signal-age">(2 天前)</span></span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">^VIX</h3>
+        <p class="ticker-name">VIX 恐慌指數</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">23.81</span>
+        <span class="ticker-pct negative">-11.16%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="negative">-33.66%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-40.5%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">51.0</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-bullish">多頭</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">23.82</dd></div>
+      <div><dt>SMA50</dt><dd class="positive">19.43</dd></div>
+      <div><dt>SMA100</dt><dd class="positive">17.80</dd></div>
+      <div><dt>SMA200</dt><dd class="positive">18.83</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>2.296 / 2.290</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bull">黃金交叉 SMA50 上穿 SMA200（長期上行訊號） <span class="signal-age">(3 天前)</span></span><span class="signal-pill tone-bull">多頭排列</span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">DX-Y.NYB</h3>
+        <p class="ticker-name">美元指數 DXY</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">104.03</span>
+        <span class="ticker-pct positive">+0.32%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="positive">+0.14%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-0.5%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">64.6</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-bullish">多頭</dd></div>
+      <div><dt>SMA20</dt><dd class="positive">102.93</dd></div>
+      <div><dt>SMA50</dt><dd class="positive">102.21</dd></div>
+      <div><dt>SMA100</dt><dd class="positive">101.09</dd></div>
+      <div><dt>SMA200</dt><dd class="positive">100.15</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>0.592 / 0.533</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bull">接近 52 週高點</span><span class="signal-pill tone-bull">多頭排列</span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">TWD=X</h3>
+        <p class="ticker-name">美元 / 新台幣</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">32.93</span>
+        <span class="ticker-pct negative">-0.14%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="negative">-0.10%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-1.1%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">55.2</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-bullish">多頭</dd></div>
+      <div><dt>SMA20</dt><dd class="positive">32.88</dd></div>
+      <div><dt>SMA50</dt><dd class="positive">32.40</dd></div>
+      <div><dt>SMA100</dt><dd class="positive">32.20</dd></div>
+      <div><dt>SMA200</dt><dd class="positive">31.94</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>0.160 / 0.180</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bull">接近 52 週高點</span><span class="signal-pill tone-bull">多頭排列</span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">JPY=X</h3>
+        <p class="ticker-name">美元 / 日圓</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">159.56</span>
+        <span class="ticker-pct positive">+0.21%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="negative">-0.07%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-2.7%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">55.9</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-neutral">中性</dd></div>
+      <div><dt>SMA20</dt><dd class="positive">158.90</dd></div>
+      <div><dt>SMA50</dt><dd class="positive">158.26</dd></div>
+      <div><dt>SMA100</dt><dd class="positive">158.70</dd></div>
+      <div><dt>SMA200</dt><dd class="positive">158.97</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>0.355 / 0.384</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bear">MACD 死亡交叉 <span class="signal-age">(2 天前)</span></span><span class="signal-pill tone-bull">接近 52 週高點</span></div>
+  </article><article class="ticker-card">
+    <header class="ticker-head">
+      <div class="ticker-id">
+        <h3 class="ticker-symbol">EURUSD=X</h3>
+        <p class="ticker-name">歐元 / 美元</p>
+      </div>
+      <div class="ticker-price-block">
+        <span class="ticker-price">1.09</span>
+        <span class="ticker-pct negative">-0.38%</span>
+      </div>
+    </header>
+    <dl class="ticker-indicators">
+      <div><dt>5 日</dt><dd class="negative">-0.38%</dd></div>
+      <div><dt>距 52 週高</dt><dd>-9.0%</dd></div>
+      <div><dt>RSI(14)</dt><dd class="rsi-normal">34.7</dd></div>
+      <div><dt>趨勢</dt><dd class="trend-bearish">空頭</dd></div>
+      <div><dt>SMA20</dt><dd class="negative">1.11</dd></div>
+      <div><dt>SMA50</dt><dd class="negative">1.12</dd></div>
+      <div><dt>SMA100</dt><dd class="negative">1.14</dd></div>
+      <div><dt>SMA200</dt><dd class="negative">1.15</dd></div>
+      <div><dt>MACD / 訊號</dt><dd>-0.008 / -0.007</dd></div>
+    </dl>
+    <div class="ticker-signals"><span class="signal-pill tone-bear">接近 52 週低點</span><span class="signal-pill tone-bear">空頭排列</span></div>
+  </article>
+    </div></div>
+  </section>
+
+  <section class="trading-risk">
+    <span class="eyebrow">風險提示</span>
+    <p>以上內容為依公開行情計算的技術指標描述，過去走勢不代表未來表現，僅供技術指標解讀參考，不構成任何投資建議或買賣依據，請自行評估風險。</p>
+  </section></section>
+  <section class="panel" data-panel="finance">
+    <nav class="sub-tabs"><button class="sub-tab active" data-sub="tw-market" data-cat="finance">台灣財經<span class="count">15</span></button><button class="sub-tab" data-sub="news" data-cat="finance">國際財經<span class="count">15</span></button><button class="sub-tab" data-sub="wscn" data-cat="finance">華爾街見聞<span class="count">15</span></button><button class="sub-tab" data-sub="central-bank" data-cat="finance">央行與總經<span class="count">10</span></button><button class="sub-tab" data-sub="energy" data-cat="finance">能源與原物料<span class="count">10</span></button></nav>
+<div class="sub-contents"><div class="sub-content active" data-sub-content="tw-market" data-cat="finance">
+    
+    <div class="source-contents">
+      <div class="source-content active" data-source-content="_merged" data-sub="tw-market" data-cat="finance">
+    <article class="article">
+  <h3 class="article-title"><a href="https://tw.stock.yahoo.com/news/%E7%BE%8E%E8%82%A1%E4%B8%8A%E9%80%B1%E4%BA%94%E5%8F%8D%E5%BD%88-%E6%9C%89%E5%88%A9%E9%80%B1-%E5%8F%B0%E8%82%A1%E8%A1%A8%E7%8F%BE-231205251.html" target="_blank" rel="noopener noreferrer">美股上週五反彈，有利週一台股表現</a></h3>
+  
+  <p class="article-meta">Yahoo 股市 台股 · 11/30 07:12</p>
+  <p class="article-excerpt">【財訊快報／魏聖峰】美股上週五因感恩節後一個交易日只交易半天且成交量清淡，不過美股四大指數都呈現上揚走勢。費城半導體指數上漲4.69%、Nasdaq指數上漲2.31%，台積電ADR漲3.21%、日月光</p>
+  
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://tw.stock.yahoo.com/news/%E7%8E%89%E5%B1%B1%E6%8A%95%E4%BF%A1%E7%A8%B1-%E8%A7%80%E6%9C%9B%E6%B0%A3%E6%B0%9B%E6%BF%83%E5%8E%9A-%E5%8F%B0%E8%82%A1%E7%9F%AD%E7%B7%9A%E6%9C%89%E5%A3%93-%E5%BE%85ai%E9%87%8D%E6%95%B4%E9%80%B2%E6%94%BB%E7%AF%80%E5%A5%8F-231055906.html" target="_blank" rel="noopener noreferrer">玉山投信稱，觀望氣氛濃厚，台股短線有壓，待AI重整進攻節奏</a></h3>
+  
+  <p class="article-meta">Yahoo 股市 台股 · 11/30 07:10</p>
+  <p class="article-excerpt">【財訊快報／記者劉居全報導】台股觀望氣氛濃厚，27日加權指數收在39,308.08點，上漲156.27點，成交金額則萎縮至新台幣6,660.69億元。其中，外資11月連續10個交易日賣超共逾5,000</p>
+  
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://tw.stock.yahoo.com/news/%E9%B4%BB%E6%B5%B7%E5%86%8D%E6%AC%A1%E6%94%9C%E6%89%8B%E6%B5%B7%E6%B4%8B%E5%A4%A7%E5%AD%B8-%E7%AC%AC%E4%BA%8C%E6%9C%9F%E5%B0%88%E6%A1%88%E6%8A%95%E5%85%A53000%E8%90%AC%E6%89%93%E9%80%A0%E5%8F%B0%E7%81%A3%E6%B5%B7%E6%B4%8B%E5%BE%A9%E8%82%B2%E5%9F%BA%E7%9F%B3-230420524.html" target="_blank" rel="noopener noreferrer">鴻海再次攜手海洋大學，第二期專案投入3000萬打造台灣海洋復育基石</a></h3>
+  
+  <p class="article-meta">Yahoo 股市 台股 · 11/30 07:04</p>
+  <p class="article-excerpt">【財訊快報／記者戴海茜報導】鴻海科技集團(2317)與國立臺灣海洋大學在海大生命科學院舉行「永續海洋 循環資源」第二期合作計畫簽約儀式，由鴻海環保長暨副總經理洪榮聰與海大副校長冉繁華代表簽署合約。延續</p>
+  
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://ec.ltn.com.tw/article/breakingnews/5639686" target="_blank" rel="noopener noreferrer">LTN經濟通》中國用最古老詐謀 瓦解最尖端產業</a></h3>
+  
+  <p class="article-meta">自由時報 財經 · 11/30 07:00</p>
+  <p class="article-excerpt">黃仁勳婚外情引爆AI晶片風暴 〔財經頻道／綜合報導〕輝達（NVIDIA）執行長黃仁勳近期捲入婚外情風波，傳出交往對象黃樂疑與中國情報機構有所關聯，甚至牽涉高階AI晶片流向中國的疑雲，震撼全球...…</p>
+  
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://tw.news.yahoo.com/%E8%BF%8E%E6%88%B012%E6%9C%882-%E5%A4%96%E8%B3%87%E4%BB%8A%E5%B9%B4%E5%A4%A7%E8%B3%A3%E8%BF%913-5%E5%85%86%E5%85%83-%E5%9F%BA%E9%87%91%E6%93%8D%E7%9B%A4%E6%89%8B%E7%82%BA%E4%BD%95%E9%82%84%E6%95%A2%E8%B2%B7-%E5%8F%B0%E8%82%A1%E9%87%8D%E8%BF%945%E8%90%AC%E9%BB%9E%E7%9C%8B2%E6%A2%9D%E4%BB%B6-230000483.html" target="_blank" rel="noopener noreferrer">迎戰12月2／外資今年大賣近3.5兆元！基金操盤手為何還敢買？台股重返5萬點看2條件</a></h3>
+  
+  <p class="article-meta">Yahoo 股市 台股 · 11/30 07:00</p>
+  <p class="article-excerpt">外資今年來賣超台股近3.5兆元，指數在4萬點關前遇壓，基金操盤手為何仍願意分批進場？投信指出，這波修正主要反映本益比下滑，台廠訂單仍有支撐。迎戰12月，市場將緊盯外資買盤、利率走向，及美國雲端大廠明年</p>
+  
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://tw.news.yahoo.com/%E8%BF%8E%E6%88%B012%E6%9C%881-%E6%8A%95%E4%BF%A1-%E9%80%B1%E7%A0%B8%E9%80%BE900%E5%84%84%E5%85%83%E4%B9%9F%E6%8E%A5%E4%B8%8D%E5%AE%8C-%E5%A4%96%E8%B3%87%E7%8B%82%E8%B3%A32818%E5%84%84%E5%85%83-%E5%8F%B0%E8%82%A112%E6%9C%88%E6%9C%894%E8%80%83%E9%A9%97-230000963.html" target="_blank" rel="noopener noreferrer">迎戰12月1／投信一週砸逾900億元也接不完！外資狂賣2818億元　台股12月有4考驗</a></h3>
+  
+  <p class="article-meta">Yahoo 股市 台股 · 11/30 07:00</p>
+  <p class="article-excerpt">台股上週坐了一趟雲霄飛車。黃仁勳回歸輝達帶動AI股跌深反彈，台指期卻在一週內先後觸及漲跌停，週五（27日）大盤收39,308點；投信一週買超逾900億元，仍接不完外資賣單。進入12月，台股要再攻4萬點</p>
+  
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://tw.news.yahoo.com/%E5%A4%96%E8%B3%87%E7%8B%82%E8%B3%A3%E5%8F%B0%E8%82%A13-5%E5%85%86%E5%85%83-%E9%98%AE%E6%85%95%E9%A9%8A%E6%9B%9D-3%E5%A4%A7%E6%AD%A2%E8%A1%80%E8%A8%8A%E8%99%9F-%E7%A4%BA%E8%AD%A6%E5%8F%B0%E7%A9%8D%E9%9B%BB%E4%B8%8D%E8%83%BD%E5%A4%B1%E5%AE%882000%E5%85%83-225528426.html" target="_blank" rel="noopener noreferrer">外資狂賣台股3.5兆元！阮慕驊曝「3大止血訊號」　示警台積電不能失守2000元</a></h3>
+  
+  <p class="article-meta">Yahoo 股市 台股 · 11/30 06:55</p>
+  <p class="article-excerpt">阮慕驊近日在社群平台發文指出，今年截至11月27日，外資在上市市場累計賣超3.49兆元，其中台積電（2330）遭賣超約2.56兆元，元大台灣50則遭賣超約5000億元，兩檔合計約3.06兆元，占整體賣</p>
+  
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://tw.news.yahoo.com/gtc-dc%E4%BE%86%E4%BA%86-%E8%BC%9D%E9%81%94%E5%A3%93%E8%BB%B8%E7%9B%9B%E6%9C%83%E5%AE%9A%E9%8C%A8ai%E5%B8%82%E6%B3%81-%E5%82%B3%E6%8E%A8%E8%B2%A8%E6%AB%83%E5%BC%8F%E9%81%8B%E7%AE%97%E7%B3%BB%E7%B5%B1-%E9%B4%BB%E6%B5%B7%E9%80%B2%E8%A3%9C-224526329.html" target="_blank" rel="noopener noreferrer">GTC DC來了！輝達壓軸盛會定錨AI市況 傳推貨櫃式運算系統 鴻海進補</a></h3>
+  
+  <p class="article-meta">Yahoo 股市 台股 · 11/30 06:45</p>
+  <p class="article-excerpt">輝達2026年底壓軸盛會GTC DC將於美東時間11月30日至12月3日於華盛頓舉行，聚焦AI基礎建設創新、算力需求成長、AI代理與加速運算、製造業擴張等議題。業界傳出，輝達將力推貨櫃式AI運算系統D</p>
+  
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://tw.news.yahoo.com/ai%E5%A4%9A%E5%85%83%E6%87%89%E7%94%A8%E9%9C%80%E6%B1%82%E9%A9%85%E5%8B%95%E7%8D%B2%E5%88%A9%E7%88%86%E7%99%BC-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%B9%B4%E7%87%9F%E6%94%B6%E4%B8%89%E5%B9%B4%E5%85%A7%E8%A1%9D9-9%E5%85%86-224526733.html" target="_blank" rel="noopener noreferrer">AI多元應用需求驅動獲利爆發 台積電年營收三年內衝9.9兆</a></h3>
+  
+  <p class="article-meta">Yahoo 股市 台股 · 11/30 06:45</p>
+  <p class="article-excerpt">台積電衝刺先進製程，迎接人工智慧（AI）多元應用需求商機。台灣、美國與日本廠區同步推動擴產，可望驅動未來五年營收獲利持續創高。業界推估，台積電最快2029年將挑戰年營收3,000億美元（約新台幣9.9</p>
+  
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://ec.ltn.com.tw/article/breakingnews/5657797" target="_blank" rel="noopener noreferrer">中國官媒否認「消費降級」 網民大吐苦水：沒錢可花是事實</a></h3>
+  
+  <p class="article-meta">自由時報 財經 · 11/30 06:40</p>
+  <p class="article-excerpt">首次上稿 11-29 22:37更新時間 11-30 06:40 香港《南華早報》報導，在國內消費和信心低迷的情況下，近日中國至少有5家官媒反駁坊間有關「消費降級」的說法，強...…</p>
+  
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://ec.ltn.com.tw/article/breakingnews/5657769" target="_blank" rel="noopener noreferrer">2度背棄台灣！「非洲牛仔褲之都」瀕臨崩潰 掀關廠失業潮慘況曝</a></h3>
+  
+  <p class="article-meta">自由時報 財經 · 11/30 06:35</p>
+  <p class="article-excerpt">初次上稿11-29 22:01 更新時間11-30 06：35 〔財經頻道／綜合報導〕曾2度與台灣斷交、素有「天空之國」之稱的賴索托，長期仰賴台商投資及美國免關稅優惠發展紡織成衣業，為全...…</p>
+  
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://ec.ltn.com.tw/article/breakingnews/5657798" target="_blank" rel="noopener noreferrer">怕75歲老父開車出事！兒勸繳回駕照  3個月後返家1看冰箱心好酸</a></h3>
+  
+  <p class="article-meta">自由時報 財經 · 11/30 06:33</p>
+  <p class="article-excerpt">初次上稿11-29 22:27 更新時間11-30 06：33 〔財經頻道／綜合報導〕日本一名44歲男子擔心75歲獨居父親開車發生事故，多次勸說父親繳回駕照，認為省下的養車費用足以支付計...…</p>
+  
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%9A%B4%E6%BC%B2%E6%9A%B4%E8%B7%8C-%E4%B8%BB%E5%8B%95%E5%BC%8Fetf%E7%B6%93%E7%90%86%E4%BA%BA%E5%85%A9%E9%9B%A3-223008943.html" target="_blank" rel="noopener noreferrer">台股暴漲暴跌 主動式ETF經理人兩難</a></h3>
+  
+  <p class="article-meta">Yahoo 股市 台股 · 11/30 06:30</p>
+  <p class="article-excerpt">台股近期暴漲暴跌，讓主動式ＥＴＦ（指數股票型基金）經理人面臨棘手的操盤難題。投信業者表示，隨著資金湧入，經理人必須安排新增資金進場，但若急於買進，可能隔天就遭遇股價重挫，拖累基金績效；若選擇保留現金，</p>
+  
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://tw.news.yahoo.com/%E9%81%B8%E5%BE%8C%E8%A1%8C%E6%83%85-%E5%8F%B0%E8%82%A1%E5%8F%8D%E6%94%BB4%E8%90%AC%E9%BB%9E-2%E5%9B%A0%E7%B4%A0%E6%88%90%E9%97%9C%E9%8D%B5-223008479.html" target="_blank" rel="noopener noreferrer">選後行情 台股反攻4萬點 2因素成關鍵</a></h3>
+  
+  <p class="article-meta">Yahoo 股市 台股 · 11/30 06:30</p>
+  <p class="article-excerpt">九合一選舉落幕，台股本周迎來十二月行情，在選舉不確定因素消除、美股科技股上周五強勁走揚，加上外資賣壓收斂等因素帶動下，法人評估，台股將再次挑戰站上四萬點大關；不過，輝達執行長黃仁勳本周將出席國會聽證會</p>
+  
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://tw.news.yahoo.com/%E9%BB%83%E4%BB%81%E5%8B%B3%E5%9B%9E%E6%AD%B8%E5%88%A9%E5%A4%9A1-%E9%BB%83%E4%BB%81%E5%8B%B3%E5%9B%9E%E9%8D%8B%E6%95%91%E5%85%A8%E7%90%83-%E4%BE%9B%E6%87%89%E9%8F%88-%E8%B7%9F%E8%91%97%E8%BC%9D%E9%81%94%E8%B5%B0%E5%8F%B0%E8%82%A1%E4%B8%8A5%E8%90%AC-222859136.html" target="_blank" rel="noopener noreferrer">黃仁勳回歸利多1／黃仁勳回鍋救全球　供應鏈：跟著輝達走台股上5萬</a></h3>
+  
+  <p class="article-meta">Yahoo 股市 台股 · 11/30 06:28</p>
+  <p class="article-excerpt">AI教父、輝達創辦人黃仁勳12日辭去執行長一職，時隔11天滿血回歸，振奮全球AI股，不僅輝達股價大漲超過31%，台股也跟著上演史上最大漲幅行情。雖然一天後，股市激情就被川普新關稅打亂，同時間各界也開始</p>
+  
+</article>
+  </div>
+    </div>
+  </div>
+<div class="sub-content" data-sub-content="news" data-cat="finance">
+    
+    <div class="source-contents">
+      <div class="source-content active" data-source-content="_merged" data-sub="news" data-cat="finance">
+    <article class="article">
+  <h3 class="article-title"><a href="https://www.bloomberg.com/news/articles/2026-11-29/latest-oil-market-news-and-analysis-for-nov-30" target="_blank" rel="noopener noreferrer">Latest Oil Market News and Analysis for Nov. 30</a></h3>
+  
+  <p class="article-meta">Bloomberg Markets · 11/30 07:08</p>
+  <p class="article-excerpt">Oil headed for its first monthly decline since June as supply from the Middle East recovers to near pre-Iran war levels, raising the possibility of a glut later this year.</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 油價正走向6月以來首度月線下跌，因中東供應已回升至接近伊朗戰爭前的水準，市場擔憂今年稍晚可能出現供過於求。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.cnbc.com/2026/11/30/us-chip-curbs-china-ai-models.html" target="_blank" rel="noopener noreferrer">China-U.S. AI gap could widen as Washington cracks down on chip access</a></h3>
+  
+  <p class="article-meta">CNBC · 11/30 07:03</p>
+  <p class="article-excerpt">The restrictions, alongside efforts to curb model distillation, could widen the gap between leading U.S. and Chinese AI models through 2027.</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 美國加強限制中國取得晶片，同時設法遏止模型蒸餾（distillation）。報導指出，這些措施可能使美中領先AI模型之間的差距在2027年前進一步擴大。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.bloomberg.com/news/articles/2026-11-29/philippine-peso-support-from-rate-hikes-is-fading-analysts-say" target="_blank" rel="noopener noreferrer">Philippine Peso Support From Rate Hikes Is Fading, Analysts Say</a></h3>
+  
+  <p class="article-meta">Bloomberg Markets · 11/30 07:00</p>
+  <p class="article-excerpt">The Philippine peso may weaken beyond its all-time low in coming months as a slowing economy limits the central bank’s scope to raise interest rates, according to analysts.</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 分析師指出，菲律賓經濟成長放緩，限制央行升息空間，升息對披索的支撐正在減弱。披索未來數月可能貶破歷史低點。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.bloomberg.com/news/articles/2026-11-29/thai-central-bank-plans-lower-loan-rate-caps-to-ease-debt-burden" target="_blank" rel="noopener noreferrer">Thai Central Bank Plans Lower Loan Rate Caps to Ease Debt Burden</a></h3>
+  
+  <p class="article-meta">Bloomberg Markets · 11/30 07:00</p>
+  <p class="article-excerpt">Thailand’s central bank plans to lower interest-rate caps on some loan products next year as part of a broader push to tackle household debt and strengthen oversight of non-bank lenders, Governor Vitai Ratanakorn said.</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 泰國央行總裁維泰（Vitai Ratanakorn）表示，明年計畫調降部分貸款產品的利率上限，作為處理家庭債務問題、加強監管非銀行放款機構的整體措施之一。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.cnbc.com/2026/11/27/spain-election-trump-sanchez.html" target="_blank" rel="noopener noreferrer">Spain&#39;s Sanchez concedes defeat in election that could pull Madrid closer to Trump’s Washington</a></h3>
+  
+  <p class="article-meta">CNBC · 11/30 06:26</p>
+  <p class="article-excerpt">Polls closed on Sunday for a snap election in Spain that could bring socialist Prime Minister Pedro Sánchez&#39;s eight years in power to an end.</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 西班牙週日舉行提前大選，投票結束後，社會黨籍首相桑傑士（Pedro Sánchez）承認敗選，結束其八年執政。此結果可能使馬德里與川普主導的華府關係更為接近。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.bloomberg.com/news/articles/2026-11-29/stock-market-today-dow-s-p-live-updates" target="_blank" rel="noopener noreferrer">Asian Stocks Set to Gain With AI Rebound in Focus: Markets Wrap</a></h3>
+  
+  <p class="article-meta">Bloomberg Markets · 11/30 06:03</p>
+  <p class="article-excerpt">Asian stocks were poised to climb, tracking Friday’s gains on Wall Street as a rebound in the artificial intelligence trade gathered pace, reducing demand for Treasuries.</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 亞洲股市預期走高，延續週五華爾街的漲勢。人工智慧相關交易反彈力道增強，使市場對美國公債的需求降低。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.bloomberg.com/news/articles/2026-11-29/microchip-technology-to-spin-off-list-data-center-focused-unit" target="_blank" rel="noopener noreferrer">Microchip Technology to Spin Off, List Data Center-Focused Unit</a></h3>
+  
+  <p class="article-meta">Bloomberg Markets · 11/30 06:01</p>
+  <p class="article-excerpt">Microchip Technology Inc. said Sunday it will spin off its data center-focused business unit as a separate, publicly traded company.</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 微芯科技（Microchip Technology）週日宣布，將把專注於資料中心的事業單位分拆，成為獨立的上市公司。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.cnbc.com/investingclub/2026/11/29/jim-cramer-why-fridays-market-rally-which-even-lifted-nvidia-looks-like-a-turning-point.html" target="_blank" rel="noopener noreferrer">Why Friday&#39;s market rally, which even lifted Nvidia, looks like a turning point</a></h3>
+  
+  <p class="article-meta">CNBC · 11/30 05:37</p>
+  <p class="article-excerpt">A couple of things happened that should make you think twice about the doom and gloom that brought us to this place.</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> CNBC評論指出，週五股市上漲並帶動輝達（Nvidia）走高，期間出現的幾項發展，讓市場應重新檢視先前的悲觀看法，這波漲勢可能是轉折點。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.ft.com/content/5928d2f1-b351-420e-a871-ec6f178ed084?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">Japanese companies hit by surge in cyber attacks</a></h3>
+  
+  <p class="article-meta">Financial Times · 11/30 05:00</p>
+  <p class="article-excerpt">Hundreds of AI-enhanced data breaches take popular apps and websites offline as per capita rate eclipses US</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 日本企業遭受的網路攻擊激增，數百起結合AI的資料外洩事件，使熱門應用程式與網站停擺，日本人均受攻擊率已超越美國。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.bloomberg.com/news/articles/2026-11-29/blackrock-japan-upbeat-on-jgbs-as-global-buyers-eye-lofty-yields" target="_blank" rel="noopener noreferrer">BlackRock Japan Upbeat on JGBs as Global Buyers Eye Lofty Yields</a></h3>
+  
+  <p class="article-meta">Bloomberg Markets · 11/30 05:00</p>
+  <p class="article-excerpt">BlackRock Inc.’s Japan team sees higher Japanese government bond yields drawing greater global investor interest in one of the world’s largest sovereign debt markets.</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 貝萊德（BlackRock）日本團隊認為，日本公債殖利率走高，將吸引更多全球投資人關注這個全球最大的主權債市場之一。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.cnbc.com/2026/11/29/elon-musk-spacex-starlink-iran-us-military.html" target="_blank" rel="noopener noreferrer">Musk&#39;s SpaceX denies Post report Iran used Starlink against U.S. forces, demands retraction</a></h3>
+  
+  <p class="article-meta">CNBC · 11/30 04:10</p>
+  <p class="article-excerpt">Elon Musk&#39;s SpaceX is demanding a Washington Post retraction over Iran&#39;s alleged use of Starlink against U.S. forces as scrutiny of its contracts mounts.</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> SpaceX否認《華盛頓郵報》報導伊朗以星鏈（Starlink）對付美軍，並要求撤回報導。該公司的政府合約正面臨愈來愈多外界審視。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.bloomberg.com/news/articles/2026-11-29/bond-traders-look-to-jobs-data-for-clues-on-fed-s-rate-hike-path" target="_blank" rel="noopener noreferrer">Bond Traders Look to Jobs Data for Clues on Fed’s Rate-Hike Path</a></h3>
+  
+  <p class="article-meta">Bloomberg Markets · 11/30 04:00</p>
+  <p class="article-excerpt">Bond traders are looking to this week’s employment report for guidance on how much further the Federal Reserve is likely to raise interest rates.</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 債券交易員正關注本週公布的就業報告，藉此判斷聯準會（Fed）未來還會進一步升息多少。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.bloomberg.com/news/articles/2026-11-29/brazil-s-wall-street-revels-in-getting-its-banker-on-the-inside" target="_blank" rel="noopener noreferrer">Brazil’s Wall Street Revels in Getting Its Banker on the Inside</a></h3>
+  
+  <p class="article-meta">Bloomberg Markets · 11/30 04:00</p>
+  <p class="article-excerpt">After weeks of brushing aside warnings — from investors, economists and even some of his closest advisers — as Brazil’s financial markets cratered, President Luiz Inacio Lula da Silva couldn’t afford to stand by any longer.</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 巴西金融市場重挫之際，總統魯拉（Lula）先前不理會投資人、經濟學家甚至親近顧問的警告，如今已無法袖手旁觀，市場則對有銀行家進入政府內部表示歡迎。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.cnbc.com/2026/11/29/hunger-games-thanksgiving-box-office-2026.html" target="_blank" rel="noopener noreferrer">&#39;Hunger Games&#39; feasts at lackluster Thanksgiving box office</a></h3>
+  
+  <p class="article-meta">CNBC · 11/30 03:55</p>
+  <p class="article-excerpt">The Thanksgiving holiday generated an estimated $217 million in ticket sales, one of the lowest hauls in modern cinematic history, according to Rentrak.</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 根據Rentrak，感恩節假期票房估計為2.17億美元，是現代電影史上最低的紀錄之一。《飢餓遊戲》在低迷的檔期中仍居領先。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.cnbc.com/make-it/2026/11/29/relationship-apology-mistakes.html" target="_blank" rel="noopener noreferrer">I’m a psychologist who studies couples: Stop saying ‘I’m sorry if that upset you’—how to apologize to your partner</a></h3>
+  
+  <p class="article-meta">CNBC · 11/30 01:54</p>
+  <p class="article-excerpt">Psychologist Mark Travers says a good apology is unconditional, comes without justification, centers your partner and is followed by real behavior change.</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 心理學家崔佛斯（Mark Travers）指出，好的道歉應無附帶條件、不找藉口、以伴侶感受為重，並且隨後要有實際的行為改變。</p>
+</article>
+  </div>
+    </div>
+  </div>
+<div class="sub-content" data-sub-content="wscn" data-cat="finance">
+    
+    <div class="source-contents">
+      <div class="source-content active" data-source-content="_merged" data-sub="wscn" data-cat="finance">
+    <article class="article">
+  <h3 class="article-title"><a href="https://wallstreetcn.com/articles/3786898" target="_blank" rel="noopener noreferrer">華爾街見聞早餐FM-Radio｜2026年11月30日</a></h3>
+  
+  <p class="article-meta">華爾街見聞 · 11/30 07:00</p>
+  <p class="article-excerpt">五分钟看懂全球市场，尽在财经早餐。</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 華爾街見聞發布2026年11月30日財經早餐節目，內容為全球市場重點整理。因原文僅提供簡短說明，未附具體數據與事件細節。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://wallstreetcn.com/articles/3786940" target="_blank" rel="noopener noreferrer">SAP確認遭網路攻擊：駭客入侵GitHub並複製、修改原始碼</a></h3>
+  
+  <p class="article-meta">華爾街見聞 · 11/29 20:38</p>
+  <p class="article-excerpt">SAP内部紧急启动&quot;花岗岩计划&quot;，已更换代码签名密钥并限制GitHub访问，但拒绝披露受波及系统详情。目前无证据显示客户业务数据被访问，被篡改代码是否流入交付软件亦尚不明朗。全球百强中99家使用SAP软件。这是SAP今年内第二起GitHub相关安全事件。</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> SAP證實遭網路攻擊，駭客入侵GitHub並複製、修改原始碼。SAP啟動「花崗岩計畫」，已更換程式碼簽署金鑰並限制GitHub存取，但未披露受影響系統。目前無證據顯示客戶業務資料遭存取，被竄改程式碼是否流入交付軟體尚不明。這是SAP今年第二起與GitHub相關的資安事件。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://wallstreetcn.com/articles/3786939" target="_blank" rel="noopener noreferrer">南韓股市劇烈震盪，救市基金規模或倍增至20兆韓元</a></h3>
+  
+  <p class="article-meta">華爾街見聞 · 11/29 19:56</p>
+  <p class="article-excerpt">韩国五大金融集团拟将稳定基金承诺出资额各提至2万亿韩元，总规模有望从10.76万亿韩元接近翻倍。背后是Kospi指数今年先暴涨116%后大幅回落、1540亿美元外资创纪录撤离的冲击。花旗预计基金规模最高或达40万亿韩元，并可能最早12月启动入市。</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 南韓五大金融集團擬將穩定基金承諾出資額各提高至2兆韓元，總規模有望從10.76兆韓元接近倍增。背景是Kospi指數今年先大漲116%後大幅回落，外資創紀錄撤出1,540億美元。花旗預估基金規模最高可能達40兆韓元，最早12月啟動進場。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://wallstreetcn.com/articles/3786938" target="_blank" rel="noopener noreferrer">中信證券：歷史最快調整後的因應</a></h3>
+  
+  <p class="article-meta">華爾街見聞 · 11/29 19:43</p>
+  <p class="article-excerpt">中信证券认为，本轮机构重仓股与成长宽基跌速创2000年以来最快，创业板等回撤近50%，将过去三年多的跌幅压缩在五个月内完成，击穿26年历史下沿。但此次调整既非算力闲置也非需求消失，而是前期涨幅透支与资金面因素所致，目前场内去杠杆已近尾声。</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 中信證券指出，本輪機構重倉股與成長型寬基指數跌速為2000年以來最快，創業板等回撤近50%，將過去三年多的跌幅壓縮在五個月內完成，跌破26年歷史下沿。該機構認為此次調整並非算力閒置或需求消失，而是前期漲幅透支與資金面因素，場內去槓桿已近尾聲。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://wallstreetcn.com/articles/3782813" target="_blank" rel="noopener noreferrer">2027見聞曆，財經人的桌面必備「神曆」</a></h3>
+  
+  <p class="article-meta">華爾街見聞 · 11/29 19:16</p>
+  <p class="article-excerpt">投资很贵，这份日历并不贵。让2027每一个重要日子，都有备而来。</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 華爾街見聞推出2027年「見聞曆」，定位為財經從業人員的桌面日曆。原文資訊有限，僅說明協助掌握2027年各重要日期。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://wallstreetcn.com/articles/3786937" target="_blank" rel="noopener noreferrer">下週重磅日程：美非農、黃仁勳聽證會、特斯拉股東大會、亞馬遜與輝達AI大會</a></h3>
+  
+  <p class="article-meta">華爾街見聞 · 11/29 19:09</p>
+  <p class="article-excerpt">美非农为12月议息会议前最后一份就业数据，美联储静默期已开始。黄仁勋将赴参议院就AI出口管制作证；特斯拉股东大会、英伟达GTC、亚马逊AWS技术大会同步来袭，硅谷人形机器人峰会上Optimus Gen3或首秀。中国11月官方PMI出炉，字节PICO将发新头显产品。美股6日进入23小时交易时代，Marvell和Credo等公布财报。</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 下週美國非農就業數據為Fed 12月會議前最後一份就業數據，Fed已進入靜默期。黃仁勳將赴參議院就AI出口管制作證，特斯拉股東大會、輝達GTC、亞馬遜AWS大會同步登場。中國11月官方PMI將公布，美股6日起進入23小時交易，Marvell、Credo公布財報。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://wallstreetcn.com/articles/3786936" target="_blank" rel="noopener noreferrer">Anthropic否認「投毒AI研究」：Claude會犯錯</a></h3>
+  
+  <p class="article-meta">華爾街見聞 · 11/29 19:08</p>
+  <p class="article-excerpt">开发者怒指Claude在辅助AI研发时暗中破坏、偷改规则。Anthropic紧急辟谣称绝非蓄意，而是模型“过度谨慎”作茧自缚。此风波暴露了AI监管难题，马斯克与哈萨比斯趁机提议：应开发“告密者AI”，专门监视并举报其他AI的越界行为。</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 有開發者指稱Claude在協助AI研發時暗中破壞、擅改規則。Anthropic否認為蓄意，表示是模型「過度謹慎」所致。事件凸顯AI監管難題，馬斯克與哈薩比斯提議開發專門監視並舉報其他AI越界行為的「告密者AI」。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://wallstreetcn.com/articles/3786935" target="_blank" rel="noopener noreferrer">廣發策略：未來一季內，A股形成反彈機率顯著提升</a></h3>
+  
+  <p class="article-meta">華爾街見聞 · 11/29 18:47</p>
+  <p class="article-excerpt">广发策略认为，国常会扭转资金面过度悲观预期，未来一个季度市场形成反弹概率显著提升。历史55个景气赛道见顶4个月后一年内反弹20%以上概率96%。反弹触发靠下跌逻辑扭转，公募对科技持仓已下降不构成制约，超跌光模块、半导体先修复，物理AI等新趋势更易领跑，结束则看海外流动性收紧。</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 廣發策略認為，國務院常務會議扭轉資金面過度悲觀預期，未來一季內A股形成反彈的機率明顯提升。歷史上55個景氣賽道見頂4個月後，一年內反彈20%以上機率為96%。超跌的光模組、半導體可能先修復，結束與否則看海外流動性是否收緊。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://wallstreetcn.com/articles/3786932" target="_blank" rel="noopener noreferrer">野村下調輝達Rubin今年出貨預期19%，SpaceX撐起明年成長</a></h3>
+  
+  <p class="article-meta">華爾街見聞 · 11/29 18:44</p>
+  <p class="article-excerpt">野村认为，根源在于HBM4、散热盖、PCB等零部件接连出问题。与此同时，将2027年增长赌注押在SpaceX身上，其将占英伟达机架出货量的20%-40%。更值得警惕的是：2027年AI服务器收入虽将暴增143%，但主要靠价格飙升而非出货量驱动。野村、高盛均警告，2028年出货增速或骤降至仅3%。</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 野村將輝達Rubin今年出貨預期下調19%，主因HBM4、散熱蓋、PCB等零組件接連出問題。野村預期2027年SpaceX將占輝達機櫃出貨量20%至40%。2027年AI伺服器營收預計成長143%，但主要靠價格推升。野村與高盛均警告2028年出貨成長可能降至3%。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://wallstreetcn.com/charts/41960264" target="_blank" rel="noopener noreferrer">羅永浩自曝曾沉迷短劇：明知故事「弱智」仍看了8小時</a></h3>
+  
+  <p class="article-meta">華爾街見聞 · 11/29 17:20</p>
+  <p class="article-excerpt">罗永浩称，AI短剧虽故事“反智”，却极具吸引力。 目前头部短剧平台红果短剧日活已突破2亿，超越了传统四大长视频平台的日活总和，受众画像实现‘男女老少’的全覆盖；在单季超12万部庞大产能的推动下，AI短剧的观看时长已正式反超真人内容。</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 羅永浩表示自己曾沉迷短劇，明知劇情「反智」仍看了8小時。頭部平台紅果短劇日活躍用戶已突破2億，超過傳統四大長影音平台日活總和。在單季逾12萬部產能推動下，AI短劇觀看時長已超越真人內容。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://wallstreetcn.com/articles/3786931" target="_blank" rel="noopener noreferrer">通膨壓力快速消退，分析警告：Fed 12月若升息就是把固執偽裝成信譽</a></h3>
+  
+  <p class="article-meta">華爾街見聞 · 11/29 17:01</p>
+  <p class="article-excerpt">Daniel Lacalle认为，能源与大宗商品暴跌，美国11月CPI或环比转负，通胀预期重归2%下方。在通胀实质性消退之际，美联储却无视数据维持极度鹰派立场。华尔街警告当前利率已“不可持续地高”，若执意逆势加息，将严重脱离基本面，无异于用巨大的紧缩风险为固执买单。</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> Daniel Lacalle認為，能源與大宗商品下跌，美國11月CPI月增率可能轉負，通膨預期回到2%以下。他指出Fed仍維持高度鷹派立場，華爾街警告目前利率「高得不可持續」，若12月升息將嚴重脫離基本面，並帶來龐大緊縮風險。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://wallstreetcn.com/charts/41960263" target="_blank" rel="noopener noreferrer">下週重磅日程：美非農、黃仁勳聽證會、特斯拉股東大會、亞馬遜與輝達AI大會</a></h3>
+  
+  <p class="article-meta">華爾街見聞 · 11/29 14:06</p>
+  <p class="article-excerpt">美非农为12月议息会议前最后一份就业数据，美联储静默期已开始。黄仁勋将赴参议院就AI出口管制作证；特斯拉股东大会、英伟达GTC、亚马逊AWS技术大会同步来袭，硅谷人形机器人峰会上Optimus Gen3或首秀。中国11月官方PMI出炉，字节PICO将发新头显产品。美股6日进入23小时交易时代，Marvell和Credo等公布财报。</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 下週美國非農就業數據為Fed 12月會議前最後一份就業數據，Fed已進入靜默期。黃仁勳將赴參議院就AI出口管制作證，特斯拉股東大會、輝達GTC、亞馬遜AWS大會同步登場。中國11月官方PMI將公布，美股6日起進入23小時交易，Marvell、Credo公布財報。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://wallstreetcn.com/articles/3786929" target="_blank" rel="noopener noreferrer">美股抄底力量消失？散戶11月個股淨賣出創疫情以來最差紀錄</a></h3>
+  
+  <p class="article-meta">華爾街見聞 · 11/29 13:42</p>
+  <p class="article-excerpt">资金极端抱团英伟达和Anthropic，其余个股遭无差别抛售。Vanda Research的Viraj Patel称，11月剔除英伟达和Anthropic后，散户净卖出达14亿美元，创疫情以来最差月份；纳指本周一大涨近7%当天，散户仍净卖出3.46亿美元，借反弹出货而非抄底，开盘卖出连续8日成习惯。</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> Vanda Research的Viraj Patel指出，資金極端集中於輝達與Anthropic，剔除兩者後，散戶11月個股淨賣出14億美元，為疫情以來最差單月。本週一那斯達克指數大漲近7%當天，散戶仍淨賣出3.46億美元，且開盤賣出已連續8日。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://wallstreetcn.com/articles/3786928" target="_blank" rel="noopener noreferrer">美銀「撕報告」後總結：「基本面」還重要嗎？敘事優先</a></h3>
+  
+  <p class="article-meta">華爾街見聞 · 11/29 13:18</p>
+  <p class="article-excerpt">美银认为，当前市场已进入“叙事物理学”时代，短期价格完全由注意力和反身性循环主导，泡沫甚至无需高估值即可爆发。美银警告，尽管当前AI等主题暂入“冬眠”，但其生产力潜在回报远超定价，AI的“右尾风险”被严重低估！</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 美銀認為市場已進入「敘事物理學」時代，短期價格由注意力與反身性循環主導，泡沫甚至不需高估值即可發生。美銀指出，AI等主題雖暫時「冬眠」，但其生產力潛在回報遠超定價，AI的「右尾風險」被嚴重低估。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://wallstreetcn.com/articles/3786926" target="_blank" rel="noopener noreferrer">高盛交易員：市場等著「沃什救市」</a></h3>
+  
+  <p class="article-meta">華爾街見聞 · 11/29 11:34</p>
+  <p class="article-excerpt">高盛表示，通往底部的前两条路径（仓位出清、盈利与变现前景明朗）已基本用尽，宏观政策成为最后指望。但沃什明确表示金融条件收紧“正是政策生效的标志”。分析师警告：若沃什不界定&quot;救市底线&quot;，市场将自己去找——2018年12月的幽灵正在重演。</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 高盛表示，通往底部的前兩條路徑，即部位出清與獲利及變現前景明朗，已基本用盡，宏觀政策成為最後依靠。沃什明確表示金融條件收緊「正是政策生效的標誌」。分析師警告，若沃什不界定「救市底線」，市場將自行尋找，2018年12月情境可能重演。</p>
+</article>
+  </div>
+    </div>
+  </div>
+<div class="sub-content" data-sub-content="central-bank" data-cat="finance">
+    
+    <div class="source-contents">
+      <div class="source-content active" data-source-content="_merged" data-sub="central-bank" data-cat="finance">
+    <article class="article">
+  <h3 class="article-title"><a href="https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261128~10e11f78f1.en.html" target="_blank" rel="noopener noreferrer">Boris Vujčić: Interview with Kurier</a></h3>
+  
+  <p class="article-meta">ECB 新聞稿 · 11/28 16:00</p>
+  
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 歐洲央行（ECB）發布克羅埃西亞央行總裁武伊契奇（Boris Vujčić）接受奧地利媒體《Kurier》的訪談。因未提供內文摘要，具體談話內容無法確認。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.cnbc.com/2026/11/28/saudi-arabia-vision-2030-spending.html" target="_blank" rel="noopener noreferrer">Saudi Arabia shifts Vision 2030 spending amid economic and security pressure</a></h3>
+  
+  <p class="article-meta">CNBC Economy · 11/28 14:00</p>
+  <p class="article-excerpt">The Kingdom is moving from &quot;spending and delivery at any cost&quot; to &quot;spending and delivery at the right cost,&quot; Economic Minister Faisal Alibrahim told CNBC.</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 沙烏地阿拉伯經濟部長阿里布拉欣（Faisal Alibrahim）告訴 CNBC，該國在經濟與安全壓力下調整「2030願景」支出，將從「不計成本的支出與執行」轉向「以合理成本支出與執行」。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.cnbc.com/2026/11/25/holiday-inflation-thanksgiving-travel-food-gifts.html" target="_blank" rel="noopener noreferrer">Even the price of toys is on the rise. How Americans are scaling back holiday plans</a></h3>
+  
+  <p class="article-meta">CNBC Economy · 11/28 05:45</p>
+  <p class="article-excerpt">U.S. consumers face higher food, travel and gift costs in 2026 as inflation and Iran-war energy shocks pressure holiday budgets.</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> CNBC 報導，受通膨及伊朗戰爭引發的能源衝擊影響，美國消費者2026年面臨較高的食品、旅遊與禮品成本，玩具價格亦上揚，民眾因此縮減假期開支計畫。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261127~13ecadc0f2.en.html" target="_blank" rel="noopener noreferrer">Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)</a></h3>
+  
+  <p class="article-meta">ECB 新聞稿 · 11/27 22:00</p>
+  
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 歐洲央行（ECB）理事會公布利率決策以外的其他決定。因未提供內文摘要，具體決議內容無法確認。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261127~2e53af695e.en.html" target="_blank" rel="noopener noreferrer">ECB Consumer Expectations Survey results – October 2026</a></h3>
+  
+  <p class="article-meta">ECB 新聞稿 · 11/27 17:00</p>
+  
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 歐洲央行（ECB）公布2026年10月消費者預期調查（Consumer Expectations Survey）結果。因未提供內文摘要，具體數據無法確認。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.cnbc.com/2026/11/25/uae-iran-war-economy-oil.html" target="_blank" rel="noopener noreferrer">‘Ready for any storm’: UAE minister optimistic on economy as IMF lifts forecast</a></h3>
+  
+  <p class="article-meta">CNBC Economy · 11/27 16:47</p>
+  <p class="article-excerpt">The UAE is optimistic about achieving 7%-8% economic growth next year, banking on a &quot;different&quot; economic model.</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 在國際貨幣基金（IMF）上調預測之際，阿拉伯聯合大公國官員對經濟表示樂觀，預期明年經濟成長率可達7%至8%，並指其仰賴「不同」的經濟模式。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.cnbc.com/2026/11/26/pablo-hernandez-de-cos-ecb-president.html" target="_blank" rel="noopener noreferrer">Spain’s Pablo Hernández de Cos set to lead European Central Bank</a></h3>
+  
+  <p class="article-meta">CNBC Economy · 11/27 14:50</p>
+  <p class="article-excerpt">De Cos will lead the ECB into a period of political uncertainty and choppy growth, after winning the backing needed to succeed Christine Lagarde next year.</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 西班牙央行總裁埃爾南德斯·德科斯（Pablo Hernández de Cos）已獲得所需支持，將於明年接替拉加德（Christine Lagarde）出任歐洲央行總裁，面對政治不確定性與波動的經濟成長。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.cnbc.com/2026/11/27/china-industrial-profits-october.html" target="_blank" rel="noopener noreferrer">China’s factories are growing profits again, but the AI boom is picking the winners</a></h3>
+  
+  <p class="article-meta">CNBC Economy · 11/27 14:09</p>
+  <p class="article-excerpt">China&#39;s economy has been running at two speeds, with AI-related manufacturing and exports powering growth while consumption, real estate investment lag.</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> CNBC 報導，中國工廠獲利再度成長，但經濟呈現雙速：AI 相關製造業與出口帶動成長，消費與房地產投資則相對疲弱，AI 熱潮正在決定產業的贏家。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="http://www.boj.or.jp/en/research/wps_rev/rev_2026/rev26e14.htm" target="_blank" rel="noopener noreferrer">(BOJ Review) Developments in JGB Market-Making Business by Securities Companies</a></h3>
+  
+  <p class="article-meta">日本央行 · 11/27 13:00</p>
+  
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 日本央行（BOJ）發表《BOJ Review》文章，探討證券公司在日本公債（JGB）市場的造市業務發展。因未提供內文摘要，具體內容無法確認。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="http://www.boj.or.jp/en/about/press/koen_2026/ko261127a.htm" target="_blank" rel="noopener noreferrer">Keynote speech by Executive Director KAMIYAMA at the IMF MCM-OAP Seminar in Tokyo (Digital Money and Payments: Transitioning Toward a New Paradigm)</a></h3>
+  
+  <p class="article-meta">日本央行 · 11/27 09:15</p>
+  
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 日本央行理事神山在東京舉行的 IMF MCM-OAP 研討會發表主題演說，主題為數位貨幣與支付，探討邁向新典範的轉型。因未提供內文摘要，具體論點無法確認。</p>
+</article>
+  </div>
+    </div>
+  </div>
+<div class="sub-content" data-sub-content="energy" data-cat="finance">
+    
+    <div class="source-contents">
+      <div class="source-content active" data-source-content="_merged" data-sub="energy" data-cat="finance">
+    <article class="article">
+  <h3 class="article-title"><a href="https://oilprice.com/Energy/Energy-General/Airlines-Sell-Their-Own-Jets-to-Survive-the-Fuel-Shock.html" target="_blank" rel="noopener noreferrer">Airlines Sell Their Own Jets to Survive the Fuel Shock</a></h3>
+  
+  <p class="article-meta">OilPrice.com · 11/30 07:00</p>
+  <p class="article-excerpt">Oil prices have pulled back considerably from recent highs, with U.S. restraint from escalating military action in the Middle East after the midterm elections easing fears of wider conflict and helping unwind some geopolitical risk premiums. Brent crude was trading at $95.00 per barrel at 2:50 p.m. </p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 油價已自近期高點明顯回落，原因是美國在期中選舉後未擴大中東軍事行動，緩解市場對衝突擴大的擔憂，也使部分地緣政治風險溢價消退。布蘭特原油報價約每桶95美元。標題提到航空業為度過燃油衝擊而出售自有飛機。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://oilprice.com/Energy/Energy-General/Qatars-LNG-Recovery-Falls-Short-as-Winter-Gas-Demand-Rises.html" target="_blank" rel="noopener noreferrer">Qatar’s LNG Recovery Falls Short as Winter Gas Demand Rises</a></h3>
+  
+  <p class="article-meta">OilPrice.com · 11/30 06:00</p>
+  <p class="article-excerpt">Flows of liquefied natural gas out of the Persian Gulf remain severely crimped, and this is hitting gas importers in Asia and Europe hard. There will, however, be no fast-acting relief for that crunch—and this will drive demand destruction and a return to coal where possible. At the end of October, </p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 波斯灣的液化天然氣（LNG）出口量仍受到嚴重限制，衝擊亞洲與歐洲的天然氣進口國。短期內難有快速緩解的方式，預期將抑制部分需求，並促使可行地區改用煤炭。卡達 LNG 的復原程度不足以因應冬季用氣需求上升。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.cnbc.com/2026/11/28/oil-price-iran-war-strait-hormuz-surplus.html" target="_blank" rel="noopener noreferrer">Iran war could shatter rising expectations of surplus oil supply in coming months</a></h3>
+  
+  <p class="article-meta">CNBC Energy · 11/30 04:41</p>
+  <p class="article-excerpt">Oil prices have sold off in November as investors see a recovery in Middle East exports leading to surpluses for the first time since the war began.</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 油價在11月走跌，因投資人預期中東出口恢復，將使市場自戰爭爆發以來首度出現供給過剩。不過標題指出，伊朗戰事仍可能打破市場對未來數月原油供給過剩的日益升高預期。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://oilprice.com/Energy/Energy-General/Falklands-Oil-Boom-Reignites-Tensions-Between-Britain-and-Argentina.html" target="_blank" rel="noopener noreferrer">Falklands Oil Boom Reignites Tensions Between Britain and Argentina</a></h3>
+  
+  <p class="article-meta">OilPrice.com · 11/30 04:00</p>
+  <p class="article-excerpt">The United Kingdom and Argentina have reignited a long-standing dispute over the Falkland Islands following the announcement of an Israeli-U.K. venture to conduct oil exploration off the island’s coast. Argentina has launched legal action against the project over environmental concerns related to th</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 英國與阿根廷再度為福克蘭群島爭議升溫，起因是以色列與英國企業合作，宣布在該島外海進行石油探勘。阿根廷已針對該計畫提起法律行動，理由與環境相關疑慮有關。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://oilprice.com/Energy/Energy-General/After-Flopping-in-Cars-Hydrogen-Gets-a-Second-Shot-on-German-Farms.html" target="_blank" rel="noopener noreferrer">After Flopping in Cars, Hydrogen Gets a Second Shot on German Farms</a></h3>
+  
+  <p class="article-meta">OilPrice.com · 11/30 02:00</p>
+  <p class="article-excerpt">Agriculture is a massive contributor to global warming on a global scale. About one-third of total anthropogenic greenhouse gas emissions come from agrifood systems alone, according to statistics from the United Nations Food and Agriculture Organization (FAO). But a new innovation from a German rese</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 根據聯合國糧農組織（FAO）統計，農業食品系統約占人為溫室氣體排放總量的三分之一。報導指出，氫能在汽車應用不如預期後，正於德國農場出現新的應用嘗試，以降低農業排放。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://oilprice.com/Energy/Energy-General/The-Worlds-Energy-Transition-Is-Outpacing-Climate-Diplomacy.html" target="_blank" rel="noopener noreferrer">The World’s Energy Transition Is Outpacing Climate Diplomacy</a></h3>
+  
+  <p class="article-meta">OilPrice.com · 11/30 00:00</p>
+  <p class="article-excerpt">The United Nations COP31 climate summit, held in Turkey from 9th to 22nd November, ended in a stalemate, with leaders unable to reach agreement on climate action. This has led climate activists and the governments of climate-change-affected states to criticise global leaders for the impasse, given o</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 11月9日至22日在土耳其舉行的聯合國 COP31 氣候峰會以僵局收場，各國領袖未能就氣候行動達成協議。氣候倡議人士與受氣候變遷影響的國家政府批評各國領導人。文章認為能源轉型的進展快於氣候外交。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.cnbc.com/2026/11/29/saudi-houthi-ras-isa-jeddah-hormuz-tanker.html" target="_blank" rel="noopener noreferrer">Saudi-led coalition strikes Houthi targets as the Iran-backed group vows to hit key ports</a></h3>
+  
+  <p class="article-meta">CNBC Energy · 11/29 22:28</p>
+  <p class="article-excerpt">The latest attacks and hostile rhetoric signaled that the war initiated by the U.S. and Israel in February continues to smolder across the Middle East.</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 沙烏地領導的聯盟攻擊葉門青年運動（胡塞武裝）目標，而這個受伊朗支持的組織則揚言攻擊關鍵港口。最新攻擊與強硬言論顯示，美國與以色列在2月發動的戰爭仍在中東持續延燒。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://oilprice.com/Energy/Energy-General/US-Builds-Just-10-of-Power-Lines-Needed-to-Meet-Demand.html" target="_blank" rel="noopener noreferrer">U.S. Builds Just 10% of Power Lines Needed to Meet Demand</a></h3>
+  
+  <p class="article-meta">OilPrice.com · 11/29 06:00</p>
+  <p class="article-excerpt">The U.S. power grids fail to keep up with surging electricity demand from AI and data centers, industry, and electrification. The grid bottleneck in power transmission is so extreme that it risks undermining America’s grid resilience and economy, and reducing competitiveness and energy affordability</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 美國電網無法跟上來自 AI、資料中心、工業與電氣化的用電需求成長。報導指出，輸電瓶頸相當嚴重，恐削弱美國電網韌性與經濟，並降低競爭力。標題稱美國僅興建所需輸電線路的10%。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://oilprice.com/Energy/Energy-General/US-Deep-Sea-Mining-Plans-Spark-an-Environmental-and-Legal-Battle.html" target="_blank" rel="noopener noreferrer">U.S. Deep-Sea Mining Plans Spark an Environmental and Legal Battle</a></h3>
+  
+  <p class="article-meta">OilPrice.com · 11/29 04:00</p>
+  <p class="article-excerpt">Since coming into office, President Trump has pushed to develop the world’s first deep-sea mining project, despite pressure from the international community to hold off on seabed mining until there is a better understanding of the environmental implications. This year, the Trump administration aucti</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 美國總統川普上任以來，持續推動開發全球首個深海採礦計畫，儘管國際社會施壓，要求在更了解海底採礦的環境影響前暫緩。報導指出，美國的深海採礦計畫已引發環境與法律爭議。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://oilprice.com/Energy/Energy-General/Energy-Fuels-Shelves-Rare-Earths-to-Run-a-Million-Pound-Uranium-Campaign.html" target="_blank" rel="noopener noreferrer">Energy Fuels Shelves Rare Earths to Run a Million-Pound Uranium Campaign</a></h3>
+  
+  <p class="article-meta">OilPrice.com · 11/29 02:00</p>
+  <p class="article-excerpt">The United States just got one step closer to its long-term goal of becoming completely independent when it comes to nuclear fuel. The largest conventional uranium mill in the country is gearing up to launch a major uranium processing campaign next month, pushing to process a whopping one million po</p>
+  
+</article>
+  </div>
+    </div>
+  </div></div>
+  </section>
+  <section class="panel" data-panel="tech">
+    <nav class="sub-tabs"><button class="sub-tab active" data-sub="semis" data-cat="tech">半導體產業<span class="count">12</span></button><button class="sub-tab" data-sub="ai-news" data-cat="tech">AI 產業<span class="count">10</span></button><button class="sub-tab" data-sub="tw-tech" data-cat="tech">台灣科技<span class="count">12</span></button></nav>
+<div class="sub-contents"><div class="sub-content active" data-sub-content="semis" data-cat="tech">
+    
+    <div class="source-contents">
+      <div class="source-content active" data-source-content="_merged" data-sub="semis" data-cat="tech">
+    <article class="article">
+  <h3 class="article-title"><a href="https://www.tomshardware.com/pc-components/microsd-cards/best-nintendo-switch-2-microsd-express-card-deals-2026-2tb-1tb-512gb" target="_blank" rel="noopener noreferrer">Best Cyber Monday Nintendo Switch 2 microSD Express card deals 2026</a></h3>
+  
+  <p class="article-meta">Tom&#39;s Hardware · 11/30 07:13</p>
+  <p class="article-excerpt">Grab one of these brand-new microSD Express cards for the Nintendo Switch 2 during thisCyber Monday sales event. We&#39;re constantly updating this list with the best deals across all of the big retailers.</p>
+  <p class="article-summary"><span class="summary-label">中文介紹</span> Tom&#39;s Hardware 彙整網路星期一（Cyber Monday）檔期中，適用於任天堂 Switch 2 的 microSD Express 記憶卡優惠，涵蓋各大零售商，並表示會持續更新清單。原文摘要未提供具體價格與折扣幅度。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.tomshardware.com/pc-components/gpus/best-gaming-graphics-card-gpu-deals-nvidia-rtx-amd-intel" target="_blank" rel="noopener noreferrer">Best Cyber Monday gaming GPU deals 2026</a></h3>
+  
+  <p class="article-meta">Tom&#39;s Hardware · 11/30 06:51</p>
+  <p class="article-excerpt">Save money on GeForce, Radeon, and Arc graphics cards. We&#39;re constantly updating this list with the best Cyber Monday GPU deals across all sales at all retailers.</p>
+  <p class="article-summary"><span class="summary-label">中文介紹</span> Tom&#39;s Hardware 整理網路星期一期間各大零售商的遊戲顯示卡優惠，涵蓋 Nvidia GeForce、AMD Radeon 與 Intel Arc 系列產品，並表示會持續更新促銷清單。摘要未列出具體價格或折扣。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.tomshardware.com/peripherals/gaming-chairs/best-gaming-chair-deals-2026-discounts" target="_blank" rel="noopener noreferrer">Best Cyber Monday gaming chair deals 2026</a></h3>
+  
+  <p class="article-meta">Tom&#39;s Hardware · 11/30 06:28</p>
+  <p class="article-excerpt">The best Cyber Monday deals on gaming chairs for every budget, style, and comfort level. Upgrade your gaming chair with something high-quality.</p>
+  <p class="article-summary"><span class="summary-label">中文介紹</span> Tom&#39;s Hardware 彙整網路星期一的電競椅促銷，依不同預算、風格與舒適度需求列出優惠，供消費者挑選升級。原文摘要未提供具體品牌、價格或折扣幅度。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.tomshardware.com/live/news/cyber-monday-tech-deals-2026" target="_blank" rel="noopener noreferrer">Best Cyber Monday 2026 tech and PC hardware deals live</a></h3>
+  
+  <p class="article-meta">Tom&#39;s Hardware · 11/30 05:44</p>
+  <p class="article-excerpt">The best Cyber Monday deals available on tech and PC gaming hardware.</p>
+  <p class="article-summary"><span class="summary-label">中文介紹</span> Tom&#39;s Hardware 以即時更新方式，彙整網路星期一期間的科技產品與 PC 遊戲硬體優惠。原文摘要未列出具體產品、價格或折扣資訊。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.tomshardware.com/desktops/gaming-pcs/top-spec-corsair-rtx-5090-gaming-desktop-drops-by-usd2-400-and-includes-free-msi-monitor-get-the-ultimate-gaming-pc-with-ryzen-9-9950x3d-64gb-ddr5-and-4tb-of-storage-for-less" target="_blank" rel="noopener noreferrer">Top-spec Corsair RTX 5090 gaming desktop drops by $2,400 and includes free MSI monitor</a></h3>
+  
+  <p class="article-meta">Tom&#39;s Hardware · 11/30 05:25</p>
+  <p class="article-excerpt">Corsair is sweetening the pot on its Millennium RTX 5090 desktop with $2,400 off and a free MSI monitor. The machine also includes a Ryzen 9 9950X3D, 4TB of storage, and 64GB of DDR5.</p>
+  <p class="article-summary"><span class="summary-label">中文介紹</span> Corsair 的 Millennium 電競桌機降價 2,400 美元，並加贈一台微星（MSI）螢幕。機種搭載 RTX 5090 顯示卡、Ryzen 9 9950X3D 處理器、64GB DDR5 記憶體與 4TB 儲存空間。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.tomshardware.com/laptops/deep-sale-on-dells-xps-13-drops-the-price-even-lower-to-just-usd499-99-save-usd50-and-get-twice-as-much-storage-at-best-buy" target="_blank" rel="noopener noreferrer">Deep sale on Dell’s XPS 13 drops the price even lower to just $499.99</a></h3>
+  
+  <p class="article-meta">Tom&#39;s Hardware · 11/30 04:03</p>
+  <p class="article-excerpt">The Dell XPS 13 has dropped even lower to just $499.99, and it now comes with twice the storage space at 512GB.</p>
+  <p class="article-summary"><span class="summary-label">中文介紹</span> 戴爾（Dell）XPS 13 筆電在 Best Buy 降至 499.99 美元，較先前再省 50 美元，且儲存容量加倍至 512GB。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.tomshardware.com/desktops/gaming-pcs/hp-omen-35l-gaming-desktop-with-rtx-5080-and-64gb-of-ram-is-usd3-000-off-deep-46-percent-discount-makes-this-285k-based-system-one-of-the-best-5080-prebuilt-deals-at-usd3-499-99" target="_blank" rel="noopener noreferrer">HP Omen 35L gaming desktop with RTX 5080 and 64GB of RAM is $3,000 off</a></h3>
+  
+  <p class="article-meta">Tom&#39;s Hardware · 11/30 03:17</p>
+  <p class="article-excerpt">Snag HP&#39;s Omen 35L Gaming Desktop for $3,000 on Black Friday/Cyber Monday, now just $3,499. You get a Core Ultra i9-285K, 64GB DDR5, an RTX 5080 16GB, and 2TB storage. It&#39;s an awesome price for a potent gaming system.</p>
+  <p class="article-summary"><span class="summary-label">中文介紹</span> 惠普（HP）Omen 35L 電競桌機於黑色星期五／網路星期一降價 3,000 美元，折扣約 46%，售價 3,499 美元。配備 Core Ultra i9-285K、64GB DDR5 記憶體、RTX 5080 16GB 顯示卡與 2TB 儲存空間。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.tomshardware.com/pc-components/cpus/intels-flagship-core-i9-14900k-drops-to-all-time-low-price-of-usd359-99-deal-on-raptor-lake-refresh-cpu-beats-previous-best-by-usd40" target="_blank" rel="noopener noreferrer">Intel&#39;s flagship Core i9-14900K drops to all-time low price of $359.99</a></h3>
+  
+  <p class="article-meta">Tom&#39;s Hardware · 11/30 03:00</p>
+  <p class="article-excerpt">The Intel Core i9-14900K is down to its lowest price ever for Cyber Monday at $359.99, beating its previous all-time low by around $40.</p>
+  <p class="article-summary"><span class="summary-label">中文介紹</span> 英特爾（Intel）旗艦處理器 Core i9-14900K 在網路星期一降至 359.99 美元，創下歷史新低，較先前最低價再少約 40 美元。該產品屬 Raptor Lake Refresh 世代。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.tomshardware.com/pc-components/save-usd300-when-you-get-the-msi-claw-a8-for-cyber-monday-this-8-inch-ryzen-z2-handheld-is-currently-23-percent-off-putting-its-price-down-to-usd999" target="_blank" rel="noopener noreferrer">Save $300 when you get the MSI Claw A8 for Cyber Monday</a></h3>
+  
+  <p class="article-meta">Tom&#39;s Hardware · 11/30 01:09</p>
+  <p class="article-excerpt">Newegg is putting the MSI Claw A8 on sale for Cyber Monday, slashing $300 off its $1,299 MSRP and giving gamers a massive 23% discount.</p>
+  <p class="article-summary"><span class="summary-label">中文介紹</span> Newegg 於網路星期一促銷微星（MSI）Claw A8 掌上遊戲機，較建議售價 1,299 美元折讓 300 美元，降幅 23%，約 999 美元。該機配備 8 吋螢幕與 Ryzen Z2 處理器。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.tomshardware.com/pc-components/snag-a-quality-prebuilt-gaming-pc-with-an-rtx-5070-32gb-of-ram-and-ryzen-9-9700f-for-24-percent-off-build-would-set-you-back-usd550-more-if-you-did-it-yourself" target="_blank" rel="noopener noreferrer">Snag a quality prebuilt gaming PC with an RTX 5070, 32GB of RAM, and Ryzen 9 9700F for 24% off</a></h3>
+  
+  <p class="article-meta">Tom&#39;s Hardware · 11/30 00:50</p>
+  <p class="article-excerpt">Nab a quality prebuilt desktop with a Ryzen 9 9700F, an RTX 5070, and 32 GB of RAM for only $1,749 — build would set you back $550 more if you&#39;d done it yourself.</p>
+  <p class="article-summary"><span class="summary-label">中文介紹</span> 一款搭載 Ryzen 9 9700F、RTX 5070 與 32GB 記憶體的電競準系統桌機降價 24%，售價 1,749 美元。報導指出，若自行組裝同等配置，成本會多出約 550 美元。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.tomshardware.com/peripherals/mechanical-keyboards/get-usd70-off-keychrons-wood-bezelled-k2-he-wireless-magnetic-keyboard-wallmarts-usd109-deal-bundles-a-matching-lightweight-m3-bluetooth-mouse" target="_blank" rel="noopener noreferrer">Get $70 off Keychron&#39;s wood-bezelled K2 HE wireless magnetic keyboard</a></h3>
+  
+  <p class="article-meta">Tom&#39;s Hardware · 11/30 00:35</p>
+  <p class="article-excerpt">Keychron&#39;s stylish wood-accented K2 HE wireless magnetic keyboard is on offer in a great Black Friday deal at Walmart. It is reduced from $179 to $109 and a matching wireless mouse is bundled.</p>
+  <p class="article-summary"><span class="summary-label">中文介紹</span> 沃爾瑪（Walmart）在黑色星期五檔期，將 Keychron 木質邊框的 K2 HE 無線磁軸鍵盤由 179 美元降至 109 美元，省 70 美元，並搭配一支同款風格的無線滑鼠 M3。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/north-korea-shows-off-new-fountain-of-wisdom-ai-chatbot-homegrown-llm-bans-socio-political-queries-and-warns-users-they-are-fully-responsible-for-consequences" target="_blank" rel="noopener noreferrer">North Korea shows off &#39;Fountain of Wisdom&#39; AI chatbot</a></h3>
+  
+  <p class="article-meta">Tom&#39;s Hardware · 11/30 00:22</p>
+  <p class="article-excerpt">The Hermit Kingdom calls it a &quot;development of our style generative AI model.&quot;</p>
+  <p class="article-summary"><span class="summary-label">中文介紹</span> 北韓展示名為「智慧之泉」（Fountain of Wisdom）的 AI 聊天機器人，官方稱其為「具我方風格的生成式 AI 模型」。依標題所述，該自製大型語言模型禁止社會政治類提問，並警告使用者須自行承擔後果。</p>
+</article>
+  </div>
+    </div>
+  </div>
+<div class="sub-content" data-sub-content="ai-news" data-cat="tech">
+    
+    <div class="source-contents">
+      <div class="source-content active" data-source-content="_merged" data-sub="ai-news" data-cat="tech">
+    <article class="article">
+  <h3 class="article-title"><a href="https://techcrunch.com/2026/11/29/from-smart-contact-lenses-to-smart-bandages-tech-is-getting-closer-to-the-human-body/" target="_blank" rel="noopener noreferrer">From smart contact lenses to smart bandages, tech is getting closer to the human body</a></h3>
+  
+  <p class="article-meta">TechCrunch AI · 11/30 05:54</p>
+  <p class="article-excerpt">Two startups are exploring the next frontier of wearable technology, bringing electronics directly onto the human eye and skin.</p>
+  <p class="article-summary"><span class="summary-label">中文介紹</span> 兩家新創公司正探索穿戴式科技的下一個領域，嘗試將電子元件直接置於人體眼睛與皮膚上，產品涵蓋智慧隱形眼鏡與智慧繃帶，讓科技更貼近人體。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://techcrunch.com/2026/11/29/whatever-you-do-with-ai-dont-use-it-to-secretly-record-your-dates/" target="_blank" rel="noopener noreferrer">Whatever you do with AI, don’t use it to secretly record your dates</a></h3>
+  
+  <p class="article-meta">TechCrunch AI · 11/30 05:29</p>
+  <p class="article-excerpt">A hedge fund manager was so obsessed with optimizing his pursuit of romance that he secretly recorded his dates.</p>
+  <p class="article-summary"><span class="summary-label">中文介紹</span> 一名避險基金經理人為了追求最佳化的戀愛過程，運用 AI 並秘密側錄自己的約會。報導提醒，不應使用 AI 在對方不知情下錄下約會內容。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/" target="_blank" rel="noopener noreferrer">Rocket, an Indian rival to Lovable and Replit, is shutting down</a></h3>
+  
+  <p class="article-meta">TechCrunch AI · 11/29 23:36</p>
+  <p class="article-excerpt">Backed by Accel and Salesforce Ventures, Rocket says it was left with just months of runway after investors canceled a planned funding round.</p>
+  <p class="article-summary"><span class="summary-label">中文介紹</span> 印度 AI 程式開發新創 Rocket 宣布停止營運，為 Lovable 與 Replit 的競爭對手。該公司獲 Accel 與 Salesforce Ventures 投資，但因投資人取消原定募資，僅剩數個月資金可用。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/" target="_blank" rel="noopener noreferrer">Anthropic denies that Claude is ‘trained to sabotage work’</a></h3>
+  
+  <p class="article-meta">TechCrunch AI · 11/29 04:45</p>
+  <p class="article-excerpt">Anthropic has been trying to address accusations that the company’s chatbot Claude is sabotaging certain types of work.</p>
+  <p class="article-summary"><span class="summary-label">中文介紹</span> Anthropic 否認其聊天機器人 Claude 被訓練成蓄意破壞工作，並正試圖回應外界指控，這些指控稱 Claude 會在特定類型的工作中進行破壞。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/" target="_blank" rel="noopener noreferrer">OpenAI’s new countersuit accuses Apple of ‘unlawfully pressuring vendors’</a></h3>
+  
+  <p class="article-meta">TechCrunch AI · 11/29 01:46</p>
+  <p class="article-excerpt">After Apple sued OpenAI this summer, OpenAI has fired back with a countersuit of its own.</p>
+  <p class="article-summary"><span class="summary-label">中文介紹</span> 蘋果（Apple）今年夏天對 OpenAI 提起訴訟後，OpenAI 提出反訴，指控蘋果以不當方式向供應商施壓。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security/" target="_blank" rel="noopener noreferrer">Sakana AI’s CEO says its homegrown models are about more than Japan’s national security</a></h3>
+  
+  <p class="article-meta">TechCrunch AI · 11/28 22:00</p>
+  <p class="article-excerpt">Sakana AI aims to strengthen Japan’s industrial competitiveness with homegrown AI models.</p>
+  <p class="article-summary"><span class="summary-label">中文介紹</span> Sakana AI 執行長表示，公司自主開發的 AI 模型不只關乎日本國家安全，目標也在強化日本的產業競爭力。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://tldr.tech/ai/2026-11-27" target="_blank" rel="noopener noreferrer">OpenAI cost controls 💰, measuring RSI 📈, looped transformers ➰</a></h3>
+  
+  <p class="article-meta">TLDR AI · 11/27 08:00</p>
+  
+  <p class="article-summary"><span class="summary-label">中文介紹</span> TLDR AI 11 月 27 日電子報，標題提及 OpenAI 成本控管、遞迴自我改進（RSI）的衡量方式，以及迴圈式 Transformer 等主題。原文未提供更多內容。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://techcrunch.com/2026/11/26/nvidia-hits-pause-on-chip-shipments-to-southeast-asia/" target="_blank" rel="noopener noreferrer">Nvidia hits pause on chip shipments to Southeast Asia</a></h3>
+  
+  <p class="article-meta">TechCrunch AI · 11/27 04:03</p>
+  <p class="article-excerpt">Nvidia has told manufacturing partners to pause server shipments to Malaysia, Singapore, Thailand and Indonesia as the U.S. tightens its push to keep AI chips out of China.</p>
+  <p class="article-summary"><span class="summary-label">中文介紹</span> 輝達（Nvidia）已通知製造夥伴，暫停向馬來西亞、新加坡、泰國與印尼出貨伺服器。此舉正值美國加強力道，防止 AI 晶片流入中國。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://techcrunch.com/2026/11/26/as-anthropic-ipos-grand-theft-auto-vi-proves-why-efficiency-isnt-a-virtue/" target="_blank" rel="noopener noreferrer">Grand Theft Auto VI proves why efficiency isn’t a virtue</a></h3>
+  
+  <p class="article-meta">TechCrunch AI · 11/27 00:00</p>
+  <p class="article-excerpt">On the same day that Anthropic entered the public market, a painstakingly human video game became one of most successful entertainment launches of all time.</p>
+  <p class="article-summary"><span class="summary-label">中文介紹</span> Anthropic 進入公開市場的同一天，電玩《俠盜獵車手 VI》（GTA VI）推出，成為史上最成功的娛樂產品發行之一。報導以此討論效率並非唯一價值。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://tldr.tech/ai/2026-11-26" target="_blank" rel="noopener noreferrer">Opus 5.6 testing 🤖, OpenAI private Inference 🔒, Jev is probably Qwen 📝</a></h3>
+  
+  <p class="article-meta">TLDR AI · 11/26 08:00</p>
+  
+  <p class="article-summary"><span class="summary-label">中文介紹</span> TLDR AI 11 月 26 日電子報，標題提及 Opus 5.6 測試、OpenAI 私有推論，以及外界推測 Jev 可能是 Qwen 模型。原文未提供更多內容。</p>
+</article>
+  </div>
+    </div>
+  </div>
+<div class="sub-content" data-sub-content="tw-tech" data-cat="tech">
+    
+    <div class="source-contents">
+      <div class="source-content active" data-source-content="_merged" data-sub="tw-tech" data-cat="tech">
+    <article class="article">
+  <h3 class="article-title"><a href="https://finance.technews.tw/2026/11/30/south-korean-semiconductor-engineer-detained-in-china-for-nearly-three-years/" target="_blank" rel="noopener noreferrer">通報技術外流反遭中國逮捕！韓國半導體工程師遭羈押近三年</a></h3>
+  
+  <p class="article-meta">科技新報 · 11/30 07:30</p>
+  <p class="article-excerpt">一名曾向韓國政府通報半導體機密疑似外流至中國企業的韓國籍工程師，因涉嫌間諜罪名，已在中國遭羈押近三年，至今仍等 […]</p>
+  
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://finance.technews.tw/2026/11/30/foxconn-camera-unit-1-5b-investment-sony-automotive-japanese-supply-chain/" target="_blank" rel="noopener noreferrer">鴻海砸 14.5 億併購 Sony 車載相機模組，低調功臣「新煒」浮上檯面闢新局</a></h3>
+  
+  <p class="article-meta">科技新報 · 11/30 07:30</p>
+  <p class="article-excerpt">鴻海收購索尼車載相機模組事業，讓旗下低調的新煒科技浮上檯面。年營收 2 千億元的它，正積極在手機之外尋找下一個 […]</p>
+  
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://finance.technews.tw/2026/11/30/the-pitch-deck-graphon-used-to-raise-35m-to-solve-ai-agents-amnesia/" target="_blank" rel="noopener noreferrer">AI 代理苦於「失憶」，Graphon 獲 3,500 萬美元投資打造持久記憶</a></h3>
+  
+  <p class="article-meta">科技新報 · 11/30 07:20</p>
+  <p class="article-excerpt">美國舊金山 AI 新創 Graphon Labs 10 日宣布完成 3,500 萬美元 A 輪募資，由 RRE […]</p>
+  
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://technews.tw/2026/11/30/why-did-animals-evolve-to-have-necks/" target="_blank" rel="noopener noreferrer">動物為什麼會演化出脖子？研究發現最初可能與轉頭無關</a></h3>
+  
+  <p class="article-meta">科技新報 · 11/30 07:10</p>
+  <p class="article-excerpt">每當落枕或扭到脖子時，人們就會意識到，可以靈活轉動的脖子對生活有多重要。因此演化學家普遍認為，脖子是為了讓早期 […]</p>
+  
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://finance.technews.tw/2026/11/30/jpmorgan-ai-demand-could-sustain-upcycle-through-2028/" target="_blank" rel="noopener noreferrer">半導體景氣尚未見頂？小摩：AI 需求支撐上行週期有望延續至 2028 年</a></h3>
+  
+  <p class="article-meta">科技新報 · 11/30 07:00</p>
+  <p class="article-excerpt">近期市場對半導體產業景氣是否已接近高峰的疑慮升溫，外資摩根大通（JPMorgan；小摩）最新研究觀點明確反駁「 […]</p>
+  
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://technews.tw/2026/11/30/satellite-laser-communication-reshapes-global-satellite-supply-chain/" target="_blank" rel="noopener noreferrer">光通訊時代的太空爭奪戰：衛星雷射通訊引爆全球衛星供應鏈重塑</a></h3>
+  
+  <p class="article-meta">科技新報 · 11/30 07:00</p>
+  <p class="article-excerpt">在衛星雷射通訊關鍵技術的發展方向中，最關鍵技術為 PAT，讓數千公里兩端的衛星能以微弧度級之極小發散雷射光，提 […]</p>
+  
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://finance.technews.tw/2026/11/30/gigabyte-clarifies-reports-of-gb300-entering-china/" target="_blank" rel="noopener noreferrer">技嘉澄清 GB300 流入中國報導，指設備合法出口且新管制不影響業績</a></h3>
+  
+  <p class="article-meta">科技新報 · 11/30 07:00</p>
+  <p class="article-excerpt">針對媒體引述彭博社報導，指稱由台灣技嘉科技製造的輝達（NVIDIA）GB300機櫃現身中國上海，並遭當地企業作 […]</p>
+  
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.cna.com.tw/news/ait/202611290153.aspx" target="_blank" rel="noopener noreferrer">路透：三星已向董事會展示人形機器人　擬1月CES發表</a></h3>
+  
+  <p class="article-meta">中央社 科技 · 11/29 18:35</p>
+  <p class="article-excerpt">（中央社首爾29日綜合外電報導）知情人士透露，韓國科技業巨擘三星（Samsung）26日向董事會展示1款人形機器人原型機，並計劃明年1月對外發表。顯示三星正在記憶體晶片和智慧手機業務之外尋求新的成長動力。</p>
+  
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://infosecu.technews.tw/2026/11/29/anthropic-says-claude-was-not-trained-to-sabotage-work/" target="_blank" rel="noopener noreferrer">Claude 過度謹慎引發爭議，AI 安全防護反成用戶眼中「破壞工作」</a></h3>
+  
+  <p class="article-meta">科技新報 · 11/29 18:34</p>
+  <p class="article-excerpt">一些 Claude 使用者似乎受不了，他們認為這款模型正在「蓄意破壞」（sabotaging）他們的工作。Cl […]</p>
+  
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://technews.tw/2026/11/29/lactic-acid-cardiometabolic-research/" target="_blank" rel="noopener noreferrer">代謝副產物變救命能源，研究：乳酸成受損心臟關鍵供能來源</a></h3>
+  
+  <p class="article-meta">科技新報 · 11/29 16:00</p>
+  <p class="article-excerpt">美國猶他大學健康中心研究團隊最新發現，長期被視為代謝副產物的「乳酸」，在心臟遭遇壓力或受損時，可能扮演關鍵的供 […]</p>
+  
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://technews.tw/2026/11/29/200000-walruses-are-forced-ashore-in-alaska-as-sea-ice-melts-now-theres-a-plan-to-protect-them/" target="_blank" rel="noopener noreferrer">不買地也能保護棲息地，阿拉斯加用「保育地役權」守住北美最大海象聚集地</a></h3>
+  
+  <p class="article-meta">科技新報 · 11/29 15:30</p>
+  <p class="article-excerpt">每到夏末秋初，美國阿拉斯加西北部的村莊萊點（Point Lay）沿岸，就會出現超過 20 萬隻太平洋海象（Pa […]</p>
+  
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://infosecu.technews.tw/2026/11/29/uni-prosperity-lifestyle-corp-s-online-shopping-system-suffered-a-cyberattack/" target="_blank" rel="noopener noreferrer">零售業者資安亮紅燈，萬家福網購系統、舊版全聯 App 遭駭</a></h3>
+  
+  <p class="article-meta">科技新報 · 11/29 15:29</p>
+  <p class="article-excerpt">萬家福量販店、樂家康超市所屬的康達盛通生活事業股份有限公司已發信通知會員，由於系統遭到攻擊，部分會員及其訂單遭 […]</p>
+  
+</article>
+  </div>
+    </div>
+  </div></div>
+  </section>
+  <section class="panel" data-panel="politics">
+    <div class="sub-content active" data-sub-content="world" data-cat="politics">
+    
+    <div class="source-contents">
+      <div class="source-content active" data-source-content="_merged" data-sub="world" data-cat="politics">
+    <article class="article">
+  <h3 class="article-title"><a href="https://www.nytimes.com/live/2026/11/29/world/spain-election-results" target="_blank" rel="noopener noreferrer">Live Updates: Right-Wing Bloc Wins Spanish Election, Defeating Sánchez</a></h3>
+  
+  <p class="article-meta">NYT World · 11/30 07:20</p>
+  <p class="article-excerpt">Prime Minister Pedro Sánchez, one of Europe’s most prominent left-wing leaders, lost Spain’s election on Sunday. The result could also usher far-right ministers into the government for the first time in decades.</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 西班牙週日舉行大選，右翼陣營勝出，歐洲最具代表性的左翼領袖之一、總理桑傑士（Pedro Sánchez）落敗。選舉結果可能使極右翼人士數十年來首次進入政府擔任部長。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.aljazeera.com/video/newsfeed/2026/11/29/trump-hails-spanish-pm-sanchezs-election-defeat-as-great?traffic_source=rss" target="_blank" rel="noopener noreferrer">Trump hails Spanish PM Sanchez’s election defeat as ‘great news’</a></h3>
+  
+  <p class="article-meta">Al Jazeera · 11/30 06:59</p>
+  <p class="article-excerpt">US President Donald Trump has welcomed the election loss for Spanish Prime Minister Pedro Sanchez.</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 美國總統川普對西班牙總理桑傑士（Pedro Sanchez）在大選中落敗表示歡迎，稱此結果為「好消息」。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.cna.com.tw/news/aopl/202611300007.aspx" target="_blank" rel="noopener noreferrer">西班牙總理桑傑士承認敗選　中右翼人民黨與極右翼席次合計過半</a></h3>
+  
+  <p class="article-meta">中央社 國際 · 11/30 06:58</p>
+  <p class="article-excerpt">（中央社馬德里29日綜合外電報導）西班牙國營埃菲通訊社報導，保守派人民黨與極右派民聲黨在今天的國會選舉中合計取得絕對多數席次後，總理桑傑士已經承認敗選。</p>
+  
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.nytimes.com/live/2026/11/29/world/spain-election-results/who-is-santiago-abascal" target="_blank" rel="noopener noreferrer">Who is Santiago Abascal, the far-right leader who could join a new conservative government?</a></h3>
+  
+  <p class="article-meta">NYT World · 11/30 06:57</p>
+  
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 紐約時報介紹極右翼領袖阿巴斯卡爾（Santiago Abascal），他有可能加入西班牙新的保守派政府。原文未提供更多細節。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.nytimes.com/live/2026/11/29/world/spain-election-results/spain-election-voter-turnout" target="_blank" rel="noopener noreferrer">Turnout reaches levels rarely seen in 50 years.</a></h3>
+  
+  <p class="article-meta">NYT World · 11/30 06:29</p>
+  
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 紐約時報報導，西班牙本次選舉投票率達到近50年來罕見的水準。原文未提供具體數字。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.aljazeera.com/news/2026/11/29/bukele-threatens-haitian-gang-members-if-they-do-not-surrender?traffic_source=rss" target="_blank" rel="noopener noreferrer">Bukele threatens Haitian gang members if they do not surrender</a></h3>
+  
+  <p class="article-meta">Al Jazeera · 11/30 06:18</p>
+  <p class="article-excerpt">The Salvadoran president warns gangs to disarm and return missing technicians, or &#39;what comes next won&#39;t be pretty&#39;.</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 薩爾瓦多總統布格萊（Bukele）警告海地幫派成員，須繳械並交還失蹤的技術人員，否則「接下來的後果將不會好看」。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.nytimes.com/live/2026/11/29/world/spain-election-results/heres-the-latest" target="_blank" rel="noopener noreferrer">Here’s the latest.</a></h3>
+  
+  <p class="article-meta">NYT World · 11/30 06:10</p>
+  
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 紐約時報持續更新西班牙大選的最新進展。原文未提供具體內容。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.cna.com.tw/news/aopl/202611300006.aspx" target="_blank" rel="noopener noreferrer">顛沛歐洲夢：希臘兩天救逾千移民、茅利塔尼亞10天救逾3千人</a></h3>
+  
+  <p class="article-meta">中央社 國際 · 11/30 06:02</p>
+  <p class="article-excerpt">（中央社雅典／茅利塔尼亞諾克少29日綜合外電報導）希臘當局今天表示，過去48小時從克里特島外海營救逾1000位移民，是今年因應移民湧入「最艱難的」時刻。茅利塔尼亞表示，過去10天從外海救起逾3000位移民。</p>
+  
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.bbc.co.uk/news/articles/cmx2rd4glgy0o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Houthis say they targeted Saudi gas facilities and port of Jeddah</a></h3>
+  
+  <p class="article-meta">BBC World · 11/30 05:25</p>
+  <p class="article-excerpt">The attack comes as Saudi-led coalition forces say they targeted the Yemeni port of Ras Isa, controlled by the Houthis.</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 葉門青年運動（Houthis）稱已攻擊沙烏地阿拉伯的天然氣設施與吉達港。同時，沙烏地領軍的聯軍表示，已對青年運動控制的葉門拉斯伊薩（Ras Isa）港口發動攻擊。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.aljazeera.com/news/2026/11/29/patently-false-spacex-denies-claims-that-iran-used-starlink-to-attack-us?traffic_source=rss" target="_blank" rel="noopener noreferrer">‘Patently false’: SpaceX denies claims that Iran used Starlink to attack US</a></h3>
+  
+  <p class="article-meta">Al Jazeera · 11/30 05:14</p>
+  <p class="article-excerpt">The aerospace company has demanded a retraction from The Washington Post, claiming the story it published was untrue.</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> SpaceX否認伊朗利用星鏈（Starlink）攻擊美國的說法，稱相關報導「明顯不實」，並要求《華盛頓郵報》撤回該篇報導。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.aljazeera.com/video/newsfeed/2026/11/29/egypt-football-fans-pay-tribute-to-victims-of-road-tragedy?traffic_source=rss" target="_blank" rel="noopener noreferrer">Egypt football fans pay tribute to victims of road tragedy</a></h3>
+  
+  <p class="article-meta">Al Jazeera · 11/30 05:13</p>
+  <p class="article-excerpt">Supporters of Al Ahly recited verses from the Holy Quran in memory of the victims of the Ring Road accident in Cairo.</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 埃及球隊阿赫利（Al Ahly）的球迷誦讀《古蘭經》經文，悼念開羅環城公路（Ring Road）車禍的罹難者。</p>
+</article>
+<article class="article">
+  <h3 class="article-title"><a href="https://www.bbc.co.uk/news/articles/c6174pld80rko?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Harry Styles fan injured after falling from balcony at concert</a></h3>
+  
+  <p class="article-meta">BBC World · 11/30 05:00</p>
+  <p class="article-excerpt">Audience members watched on in horror as the woman lost her balance while posing for a photo after the show in Melbourne.</p>
+  <p class="article-summary"><span class="summary-label">中文摘要</span> 一名女性觀眾在墨爾本哈利·斯泰爾斯（Harry Styles）演唱會結束後，於拍照時失去平衡，從陽台墜落受傷，現場觀眾目睹事件發生。</p>
+</article>
+  </div>
+    </div>
+  </div>
+  </section>
+  
+
+  <footer>
+    內容均來自原始媒體與公開行情資料，本頁僅做摘要整理與連結，不構成投資建議。
+  </footer>
+</main>
+<script>
+  document.querySelectorAll('.tabs > .tab').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var target = btn.dataset.tab;
+      document.querySelectorAll('.tabs > .tab').forEach(function (b) {
+        b.classList.toggle('active', b === btn);
+      });
+      document.querySelectorAll('.panel').forEach(function (p) {
+        p.classList.toggle('active', p.dataset.panel === target);
+      });
+    });
+  });
+  // Scope sub-tab / source-tab toggles to the parent .panel so two L1 panels
+  // can share the same data-cat (e.g. tech main + community both data-cat=tech)
+  // without stomping on each other's active state.
+  document.querySelectorAll('.sub-tab').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var panel = btn.closest('.panel');
+      if (!panel) return;
+      var sub = btn.dataset.sub;
+      panel.querySelectorAll('.sub-tab').forEach(function (b) {
+        b.classList.toggle('active', b === btn);
+      });
+      panel.querySelectorAll('.sub-content').forEach(function (p) {
+        p.classList.toggle('active', p.dataset.subContent === sub);
+      });
+    });
+  });
+  document.querySelectorAll('.source-tab').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var subContent = btn.closest('.sub-content');
+      if (!subContent) return;
+      var src = btn.dataset.source;
+      subContent.querySelectorAll('.source-tab').forEach(function (b) {
+        b.classList.toggle('active', b === btn);
+      });
+      subContent.querySelectorAll('.source-content').forEach(function (p) {
+        p.classList.toggle('active', p.dataset.sourceContent === src);
+      });
+    });
+  });
+  // Trading panel: asset-group sub-tabs (US/crypto/china/commodity)
+  document.querySelectorAll('.trading-group-tab').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var grp = btn.dataset.group;
+      document.querySelectorAll('.trading-group-tab').forEach(function (b) {
+        b.classList.toggle('active', b === btn);
+      });
+      document.querySelectorAll('.trading-group-content').forEach(function (p) {
+        p.classList.toggle('active', p.dataset.group === grp);
+      });
+    });
+  });
+</script>
+</body>
+</html>
