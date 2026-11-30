@@ -168,8 +168,13 @@ export async function fetchTickerData(
   // 「日漲跌」比到好幾天前的價格。先記下近 90 天的缺口，再用盤中資料補回。
   const gaps = new Set<number>();
   const recentCutoff = Date.now() / 1000 - 90 * 86400;
-  for (let i = 0; i < ts.length; i++) {
-    if (q.close?.[i] == null && ts[i] >= recentCutoff) gaps.add(i);
+  const skipFill = symbol.endsWith("=F") || symbol.endsWith("=X") || symbol.startsWith("DX-Y");
+  for (let i = 0; i < ts.length && !skipFill; i++) {
+    if (q.close?.[i] == null && ts[i] >= recentCutoff) {
+      // 週末的空白 K 棒是 Yahoo 的占位，不是缺資料
+      const wd = new Intl.DateTimeFormat("en-US", { timeZone: tzName, weekday: "short" }).format(new Date(ts[i] * 1000));
+      if (wd !== "Sat" && wd !== "Sun") gaps.add(i);
+    }
   }
   let filled = new Map<string, OHLC>();
   if (gaps.size > 0) {
