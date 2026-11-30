@@ -71,6 +71,40 @@ async function fetchEastmoney(symbol: string, secid: string): Promise<TickerRawD
   };
 }
 
+/**
+ * Rebuild daily OHLC (keyed by exchange-local YYYY-MM-DD) from 60-minute bars
+ * of the last 3 months. Used only to fill days where Yahoo's daily series is empty.
+ */
+async function dailyFromIntraday(symbol: string, tz: string): Promise<Map<string, OHLC>> {
+  const url = `https://query2.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=3mo&interval=60m`;
+  const res = await fetch(url, { headers: HEADERS, signal: AbortSignal.timeout(15000) });
+  const out = new Map<string, OHLC>();
+  if (!res.ok) return out;
+  const data = (await res.json()) as YahooChartResp;
+  const r = data.chart?.result?.[0];
+  const ts = r?.timestamp ?? [];
+  const q = r?.indicators?.quote?.[0];
+  if (!q) return out;
+  for (let i = 0; i < ts.length; i++) {
+    const c = q.close?.[i];
+    if (c == null || !Number.isFinite(c)) continue;
+    const d = new Date(ts[i] * 1000);
+    const key = dateIn(tz, d);
+    const h = q.high?.[i] ?? c;
+    const l = q.low?.[i] ?? c;
+    const prev = out.get(key);
+    if (!prev) {
+      out.set(key, { date: d, open: q.open?.[i] ?? c, high: h, low: l, close: c, volume: q.volume?.[i] ?? 0 });
+    } else {
+      prev.close = c; // bars arrive oldest first → last bar of the day wins
+      prev.high = Math.max(prev.high, h);
+      prev.low = Math.min(prev.low, l);
+      prev.volume += q.volume?.[i] ?? 0;
+    }
+  }
+  return out;
+}
+
 /** Calendar date (YYYY-MM-DD) of an instant in a given IANA time zone. */
 function dateIn(tz: string, d: Date): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
@@ -128,6 +162,25 @@ export async function fetchTickerData(
 
   const ts = r.timestamp;
   const q = r.indicators.quote[0];
+  const tzName = (r.meta as { exchangeTimezoneName?: string }).exchangeTimezoneName ?? "UTC";
+
+  // Yahoo 偶爾整段日 K 收盤是 null（例如 SNDK 最近 5 天全空）。直接跳過會讓
+  // 「日漲跌」比到好幾天前的價格。先記下近 90 天的缺口，再用盤中資料補回。
+  const gaps = new Set<number>();
+  const recentCutoff = Date.now() / 1000 - 90 * 86400;
+  for (let i = 0; i < ts.length; i++) {
+    if (q.close?.[i] == null && ts[i] >= recentCutoff) gaps.add(i);
+  }
+  let filled = new Map<string, OHLC>();
+  if (gaps.size > 0) {
+    try {
+      filled = await dailyFromIntraday(symbol, tzName);
+    } catch {
+      /* keep gaps */
+    }
+    if (filled.size > 0) console.log(`[yahoo] ${symbol}: ${gaps.size} empty daily candle(s) — filling from intraday`);
+  }
+
   const candles: OHLC[] = [];
   for (let i = 0; i < ts.length; i++) {
     const o = q.open?.[i];
@@ -135,7 +188,11 @@ export async function fetchTickerData(
     const l = q.low?.[i];
     const c = q.close?.[i];
     const v = q.volume?.[i];
-    if (o == null || h == null || l == null || c == null) continue;
+    if (o == null || h == null || l == null || c == null) {
+      const f = gaps.has(i) ? filled.get(dateIn(tzName, new Date(ts[i] * 1000))) : undefined;
+      if (f) candles.push({ ...f, date: new Date(ts[i] * 1000) });
+      continue;
+    }
     candles.push({
       date: new Date(ts[i] * 1000),
       open: o,

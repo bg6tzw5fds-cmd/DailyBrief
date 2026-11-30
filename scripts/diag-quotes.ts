@@ -1,18 +1,23 @@
-/** 診斷：印出指定標的 Yahoo 原始資料（meta 與最後幾根日 K）。SYMBOLS 以逗號分隔。 */
+/** 診斷：掃描整份觀察清單，列出 Yahoo 日線近 30 天有空白收盤的標的，並顯示修正後的日漲跌。 */
 import "./_env";
-const HEADERS = { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36", Accept: "application/json" };
-const syms = (process.env.SYMBOLS ?? "SNDK,MU,NVDA,AVGO,AMD,TSM,^SOX,AMZN,GDX,EWY,^VIX,^KS11,2308.TW,^TWII").split(",");
+import { WATCHLIST } from "../lib/trading/watchlist";
+import { analyzeWatchlist } from "../lib/trading/runner";
+const H = { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36", Accept: "application/json" };
 async function main() {
-  for (const s of syms) {
-    const r = await fetch(`https://query2.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(s)}?range=1y&interval=1d`, { headers: HEADERS });
-    const j: any = await r.json();
-    const x = j.chart?.result?.[0]; if (!x) { console.log(`[diag] ${s} NO RESULT ${r.status}`); continue; }
-    const m = x.meta; const ts: number[] = x.timestamp ?? []; const c = x.indicators.quote[0].close;
-    console.log(`[diag] ${s} tz=${m.exchangeTimezoneName} price=${m.regularMarketPrice} time=${new Date(m.regularMarketTime*1000).toISOString()} prevClose=${m.previousClose} chartPrev=${m.chartPreviousClose} 52H=${m.fiftyTwoWeekHigh} 52L=${m.fiftyTwoWeekLow} n=${ts.length} validRange=${m.validRanges?.length} dataGranularity=${m.dataGranularity}`);
-    const tail = ts.slice(-5).map((t, i) => `${new Date(t*1000).toISOString().slice(0,16)}=${c[ts.length-5+i]}`);
-    console.log(`[diag] ${s} last7: ${tail.join(" | ")}`);
-    const nn = c.filter((v: any) => v != null); const uniq = new Set(nn.slice(-30).map((v: number) => v.toFixed(2))).size;
-    console.log(`[diag] ${s} nonNull=${nn.length} distinctLast30=${uniq} first=${new Date(ts[0]*1000).toISOString().slice(0,10)}`);
+  const bad: string[] = [];
+  for (const t of WATCHLIST) {
+    if (/^\d{6}\.(SS|SZ)$/.test(t.symbol)) continue;
+    try {
+      const r = await fetch(`https://query2.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(t.symbol)}?range=1mo&interval=1d`, { headers: H });
+      const x: any = (await r.json()).chart?.result?.[0];
+      const ts: number[] = x?.timestamp ?? []; const c = x?.indicators?.quote?.[0]?.close ?? [];
+      const nulls = ts.map((s, i) => (c[i] == null ? new Date(s * 1000).toISOString().slice(5, 10) : null)).filter(Boolean);
+      if (nulls.length) { bad.push(t.symbol); console.log(`[scan] ${t.symbol.padEnd(10)} empty closes: ${nulls.join(",")}`); }
+    } catch (e) { console.log(`[scan] ${t.symbol} ERR ${e}`); }
+    await new Promise((r) => setTimeout(r, 150));
   }
+  console.log(`[scan] ${bad.length} of ${WATCHLIST.length} have empty recent closes`);
+  const res = await analyzeWatchlist(WATCHLIST.filter((t) => bad.includes(t.symbol) || ["MU", "^SOX"].includes(t.symbol)));
+  for (const a of res) console.log(`[fixed] ${a.symbol.padEnd(10)} price=${a.currentPrice.toFixed(2)} 1D=${a.pct1Day.toFixed(2)}% 5D=${a.pct5Day.toFixed(2)}% last=${a.lastSessionDate}${a.marketClosed ? " CLOSED" : ""}`);
 }
 main().then(() => process.exit(0));
