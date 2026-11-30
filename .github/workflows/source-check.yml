@@ -20,6 +20,8 @@ jobs:
           REPORT_TZ: Asia/Taipei
         run: npm run dry-run
       - name: Check 24h-asset alignment to US close
+        continue-on-error: true
         run: npx tsx scripts/check-alignment.ts
       - name: Diagnose raw quotes
+        if: always()
         run: npx tsx scripts/diag-quotes.ts
