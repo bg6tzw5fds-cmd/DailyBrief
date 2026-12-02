@@ -172,8 +172,19 @@ jobs:
           fi
 
           if [ "$hour_match" = "true" ] && [ "$day_match" = "true" ]; then
-            echo "✓ Match — proceeding to build"
-            echo "should-run=true" >> "$GITHUB_OUTPUT"
+            # 投資晨報：準點時段每小時會被叫醒兩次，先確認今天還沒產生過，避免重複扣 AI 費用。
+            TODAY=$(TZ="$TZ_VAL" date +%Y-%m-%d)
+            HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" \
+              -H "Authorization: Bearer ${GH_TOKEN}" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${GITHUB_REPOSITORY}/contents/${TODAY}/${TODAY}.html?ref=gh-pages" || echo "000")
+            if [ "$HTTP_CODE" = "200" ]; then
+              echo "✗ Match, but today's report ($TODAY) already exists — skipping"
+              echo "should-run=false" >> "$GITHUB_OUTPUT"
+            else
+              echo "✓ Match — proceeding to build"
+              echo "should-run=true" >> "$GITHUB_OUTPUT"
+            fi
           elif [ "$catchup_match" = "true" ]; then
             echo "✓ Catchup — proceeding to build"
             echo "should-run=true" >> "$GITHUB_OUTPUT"
