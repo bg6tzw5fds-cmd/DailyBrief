@@ -6,6 +6,7 @@ import path from "node:path";
 import { sources, REPORT_LOCALE } from "../lib/sources/registry";
 import { fetchSource } from "../lib/sources/dispatch";
 import {
+  buildFallbackDailyReport,
   generateDailyReport,
   type ArticleInput,
 } from "../lib/ai/pipeline";
@@ -225,11 +226,22 @@ async function runTrading(): Promise<TradingSection | null> {
   if (tickers.length === 0) return null;
   console.log(`[daily] generating trading commentary with ${getModelTag()}…`);
   const t1 = Date.now();
-  const commentary = await generateTradingCommentary({
-    tickers,
-    cryptoFearGreed: cryptoFearGreed ?? undefined,
-    cryptoGlobal: cryptoGlobal ?? undefined,
-  });
+  let commentary: Awaited<ReturnType<typeof generateTradingCommentary>>;
+  try {
+    commentary = await generateTradingCommentary({
+      tickers,
+      cryptoFearGreed: cryptoFearGreed ?? undefined,
+      cryptoGlobal: cryptoGlobal ?? undefined,
+    });
+  } catch (e) {
+    // AI 失敗時行情數字照樣上報表，只是沒有技術面文字解讀。
+    console.error(`[daily] trading commentary failed — keeping numbers only: ${e instanceof Error ? e.message : String(e)}`);
+    commentary = {
+      market_overview: "",
+      watchlist: [],
+      risk_caveat: "以上為公開行情資料計算之技術指標，不構成投資建議。過去走勢不代表未來表現。",
+    } as unknown as typeof commentary;
+  }
   console.log(
     `[daily] trading commentary ready in ${((Date.now() - t1) / 1000).toFixed(1)}s`,
   );
@@ -313,13 +325,27 @@ async function main() {
 
   console.log(`[daily] generating digest with ${getModelTag()}…`);
   const t0 = Date.now();
-  const { report } = await generateDailyReport(
-    articles,
-    undefined,
-    [trading ? buildMarketSnapshot(trading) : "", margin ? marginToPromptText(margin) : ""]
-      .filter(Boolean)
-      .join("\n\n"),
-  );
+  // AI 失敗（例如 API 額度用完）時不讓整份晨報開天窗：改用不需 AI 的備援版本，
+  // 行情、籌碼、新聞連結照常產出。
+  let report: Awaited<ReturnType<typeof generateDailyReport>>["report"];
+  try {
+    ({ report } = await generateDailyReport(
+      articles,
+      undefined,
+      [trading ? buildMarketSnapshot(trading) : "", margin ? marginToPromptText(margin) : ""]
+        .filter(Boolean)
+        .join("\n\n"),
+    ));
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : String(e);
+    console.error(`[daily] digest failed — publishing fallback report without AI summary: ${msg}`);
+    report = buildFallbackDailyReport(articles);
+    report.hero_headline = "";
+    report.daily_overview = "";
+    report.editor_note = /credit balance|billing|quota|insufficient/i.test(msg)
+      ? "今日 AI 摘要未產生：AI 服務額度不足，請至 Anthropic 後台儲值。以下行情、籌碼與新聞連結仍為最新資料。"
+      : "今日 AI 摘要未產生（AI 服務暫時異常）。以下行情、籌碼與新聞連結仍為最新資料。";
+  }
   if (trading) report.trading = trading;
   if (margin) report.margin = margin;
   console.log(`[daily] digest ready in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
