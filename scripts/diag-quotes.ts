@@ -1,12 +1,17 @@
-/** 診斷：整份觀察清單跑一次技術指標，列出每檔結果與失敗者。 */
+/** 診斷：A 股指數各資料來源。 */
 import "./_env";
-import { WATCHLIST } from "../lib/trading/watchlist";
-import { analyzeWatchlist } from "../lib/trading/runner";
+import { fetchTickerData } from "../lib/trading/yahoo";
+const H = { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36" };
 async function main() {
-  const t0 = Date.now();
-  const res = await analyzeWatchlist();
-  const got = new Set(res.map((a) => a.symbol));
-  console.log(`[full] ${res.length}/${WATCHLIST.length} analyzed in ${((Date.now() - t0) / 1000).toFixed(1)}s; missing: ${WATCHLIST.filter((t) => !got.has(t.symbol)).map((t) => t.symbol).join(",") || "none"}`);
-  for (const a of res) console.log(`[full] ${a.group.padEnd(8)} ${a.symbol.padEnd(10)} ${a.displayName.padEnd(14)} ${a.currentPrice.toFixed(2)} 1D=${a.pct1Day.toFixed(2)}% 5D=${a.pct5Day.toFixed(2)}% last=${a.lastSessionDate}${a.marketClosed ? " CLOSED" : ""} sma200=${a.sma200 == null ? "-" : a.sma200.toFixed(1)}`);
+  for (const u of ["https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.000300&fields1=f1&fields2=f51,f53&klt=101&fqt=0&beg=20261120&end=20500101",
+                   "https://33.push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.000300&fields1=f1&fields2=f51,f53&klt=101&fqt=0&beg=20261120&end=20500101",
+                   "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000300,day,,,5,"]) {
+    try { const r = await fetch(u, { headers: H, signal: AbortSignal.timeout(15000) }); console.log(`[cn-src] ${r.status} ${(await r.text()).slice(0, 220)}`); }
+    catch (e) { console.log(`[cn-src] ERR ${u.slice(8, 40)} ${e}`); }
+  }
+  for (const s of ["000300.SS", "399006.SZ"]) {
+    const d = await fetchTickerData(s);
+    console.log(`[cn] ${s} n=${d?.candles.length} last=${d?.candles.at(-1)?.date.toISOString().slice(0, 10)} close=${d?.candles.at(-1)?.close} prev=${d?.candles.at(-2)?.close}`);
+  }
 }
 main().then(() => process.exit(0));

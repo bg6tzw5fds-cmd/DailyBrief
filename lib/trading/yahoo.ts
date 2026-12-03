@@ -33,17 +33,51 @@ const EASTMONEY_SECID: Record<string, string> = {
   "399001.SZ": "0.399001", // 深證成指
 };
 
-async function fetchEastmoney(symbol: string, secid: string): Promise<TickerRawData | null> {
+/** 騰訊財經日 K（備援）：回傳 [日期, 開, 收, 高, 低, 量][]。 */
+async function tencentKlines(secid: string): Promise<string[]> {
+  const code = (secid.startsWith("1.") ? "sh" : "sz") + secid.slice(2);
+  const url = `https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=${code},day,,,320,`;
+  const res = await fetch(url, { headers: HEADERS, signal: AbortSignal.timeout(15000) });
+  if (!res.ok) return [];
+  const j = (await res.json()) as { data?: Record<string, { day?: string[][]; qfqday?: string[][] }> };
+  const rows = j.data?.[code]?.day ?? j.data?.[code]?.qfqday ?? [];
+  // 轉成與東方財富相同的「日期,開,收,高,低,量」字串
+  return rows.map((r) => [r[0], r[1], r[2], r[3], r[4], r[5] ?? "0"].join(","));
+}
+
+async function eastmoneyKlines(secid: string, host: string): Promise<string[]> {
   const beg = new Date(Date.now() - 400 * 86400_000).toISOString().slice(0, 10).replace(/-/g, "");
-  const url = `https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=${secid}&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55,f56&klt=101&fqt=0&beg=${beg}&end=20500101`;
+  const url = `https://${host}/api/qt/stock/kline/get?secid=${secid}&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55,f56&klt=101&fqt=0&beg=${beg}&end=20500101`;
   const res = await fetch(url, {
     headers: { ...HEADERS, Referer: "https://quote.eastmoney.com/" },
     signal: AbortSignal.timeout(15000),
   });
-  if (!res.ok) return null;
+  if (!res.ok) return [];
   const j = (await res.json()) as { data?: { klines?: string[] } };
+  return j.data?.klines ?? [];
+}
+
+async function fetchEastmoney(symbol: string, secid: string): Promise<TickerRawData | null> {
+  // 東方財富從海外主機連線不穩：依序試兩個主機，最後改用騰訊財經。
+  let lines: string[] = [];
+  const attempts: [string, () => Promise<string[]>][] = [
+    ["eastmoney", () => eastmoneyKlines(secid, "push2his.eastmoney.com")],
+    ["eastmoney-alt", () => eastmoneyKlines(secid, "33.push2his.eastmoney.com")],
+    ["tencent", () => tencentKlines(secid)],
+  ];
+  for (const [name, fn] of attempts) {
+    try {
+      lines = await fn();
+      if (lines.length > 0) {
+        if (name !== "eastmoney") console.log(`[cn] ${symbol}: using ${name}`);
+        break;
+      }
+    } catch (e) {
+      console.warn(`[cn] ${symbol} ${name} failed: ${e instanceof Error ? e.message : String(e)}`);
+    }
+  }
   const candles: OHLC[] = [];
-  for (const line of j.data?.klines ?? []) {
+  for (const line of lines) {
     // 日期,開,收,高,低,量
     const [d, o, c, h, l, v] = line.split(",");
     const close = Number(c);
