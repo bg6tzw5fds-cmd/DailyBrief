@@ -1570,6 +1570,7 @@ function currencyPrefixFor(t: TickerAnalysis): string {
     case "TWD": return "NT$";
     case "HKD": return "HK$";
     case "JPY": return "¥";
+    case "KRW": return "₩";
     case "EUR": return "€";
     default: return "";
   }
