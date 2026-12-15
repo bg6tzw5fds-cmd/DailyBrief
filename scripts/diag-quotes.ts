@@ -1,17 +1,19 @@
-/** 診斷：A 股指數各資料來源。 */
+/** 診斷：檢查候選代碼在 Yahoo 是否存在、名稱、價格、歷史長度。SYMBOLS 以逗號分隔。 */
 import "./_env";
-import { fetchTickerData } from "../lib/trading/yahoo";
-const H = { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36" };
+const H = { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36", Accept: "application/json" };
+const C = (process.env.SYMBOLS ?? "^SP500-45,^SP500-40,^SP500-35,^SP500-25,^SP500-50,^SP500-20,^SP500-30,^SP500-10,^SP500-55,^SP500-60,^SP500-15,^GSPC").split(",");
 async function main() {
-  for (const u of ["https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.000300&fields1=f1&fields2=f51,f53&klt=101&fqt=0&beg=20261120&end=20500101",
-                   "https://33.push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.000300&fields1=f1&fields2=f51,f53&klt=101&fqt=0&beg=20261120&end=20500101",
-                   "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000300,day,,,5,"]) {
-    try { const r = await fetch(u, { headers: H, signal: AbortSignal.timeout(15000) }); console.log(`[cn-src] ${r.status} ${(await r.text()).slice(0, 220)}`); }
-    catch (e) { console.log(`[cn-src] ERR ${u.slice(8, 40)} ${e}`); }
-  }
-  for (const s of ["000300.SS", "399006.SZ"]) {
-    const d = await fetchTickerData(s);
-    console.log(`[cn] ${s} n=${d?.candles.length} last=${d?.candles.at(-1)?.date.toISOString().slice(0, 10)} close=${d?.candles.at(-1)?.close} prev=${d?.candles.at(-2)?.close}`);
+  for (const s of C) {
+    try {
+      const r = await fetch(`https://query2.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(s)}?range=1y&interval=1d`, { headers: H });
+      const x: any = ((await r.json()) as any).chart?.result?.[0];
+      if (!x) { console.log(`[cand] ${s.padEnd(11)} NOT FOUND (${r.status})`); continue; }
+      const m = x.meta; const ts: number[] = x.timestamp ?? []; const c = x.indicators.quote[0].close ?? [];
+      const nulls = c.slice(-10).filter((v: any) => v == null).length;
+      const last = ts.length ? new Date(ts[ts.length - 1] * 1000).toISOString().slice(0, 10) : "-";
+      console.log(`[cand] ${s.padEnd(11)} ${String(m.longName ?? m.shortName).slice(0, 42).padEnd(42)} ${m.regularMarketPrice} prev=${c[c.length - 2]} n=${ts.length} last=${last} recentNulls=${nulls}`);
+    } catch (e) { console.log(`[cand] ${s} ERR ${e}`); }
+    await new Promise((r) => setTimeout(r, 200));
   }
 }
 main().then(() => process.exit(0));
