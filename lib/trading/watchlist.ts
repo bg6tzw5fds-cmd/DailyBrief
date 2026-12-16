@@ -11,6 +11,7 @@ export type AssetGroup =
   | "taiwan" // 台股權值與台股 ETF
   | "ai-semi" // AI 與半導體個股
   | "etf" // 追蹤中的美股 ETF
+  | "sector" // S&P 500 十一大類股（以 SPDR 類股 ETF 代表）
   | "commodity" // 商品（能源、貴金屬、工業金屬）
   | "rates-fx"; // 利率、匯率與波動率
 
@@ -30,6 +31,7 @@ const ASSET_GROUP_LABELS_ZH: Record<AssetGroup, string> = {
   taiwan: "台股",
   "ai-semi": "AI 與半導體",
   etf: "追蹤 ETF",
+  sector: "S&P 500 類股",
   commodity: "商品",
   "rates-fx": "利率與匯率",
 };
@@ -39,6 +41,7 @@ const ASSET_GROUP_LABELS_EN: Record<AssetGroup, string> = {
   taiwan: "Taiwan",
   "ai-semi": "AI & Semis",
   etf: "ETF Watchlist",
+  sector: "S&P 500 Sectors",
   commodity: "Commodities",
   "rates-fx": "Rates & FX",
 };
@@ -54,6 +57,7 @@ export const ASSET_GROUP_ORDER: AssetGroup[] = [
   "taiwan",
   "ai-semi",
   "etf",
+  "sector",
   "commodity",
   "rates-fx",
 ];
@@ -147,7 +151,6 @@ export const WATCHLIST: TickerDef[] = [
   { symbol: "EWY", displayName: "EWY 南韓", displayNameEn: "iShares South Korea", group: "etf" },
   { symbol: "EMXC", displayName: "EMXC 新興市場(除中國)", displayNameEn: "EM ex-China", group: "etf" },
   { symbol: "GDX", displayName: "GDX 金礦股", displayNameEn: "Gold Miners", group: "etf" },
-  { symbol: "XLE", displayName: "XLE 能源", displayNameEn: "Energy Select", group: "etf" },
   { symbol: "OIH", displayName: "OIH 油服", displayNameEn: "Oil Services", group: "etf" },
   { symbol: "CRAK", displayName: "CRAK 煉油", displayNameEn: "Oil Refiners", group: "etf" },
   { symbol: "XME", displayName: "XME 金屬採礦", displayNameEn: "Metals & Mining", group: "etf" },
@@ -164,10 +167,19 @@ export const WATCHLIST: TickerDef[] = [
   { symbol: "BKCH", displayName: "BKCH 區塊鏈", displayNameEn: "Blockchain", group: "etf" },
   { symbol: "NLR", displayName: "NLR 鈾與核能", displayNameEn: "Uranium & Nuclear", group: "etf" },
   { symbol: "COPX", displayName: "COPX 銅礦股", displayNameEn: "Copper Miners", group: "etf" },
-  { symbol: "XLV", displayName: "XLV 醫療保健", displayNameEn: "Health Care", group: "etf" },
-  { symbol: "XLP", displayName: "XLP 必需消費", displayNameEn: "Consumer Staples", group: "etf" },
-  { symbol: "XLF", displayName: "XLF 金融", displayNameEn: "Financials", group: "etf" },
-  { symbol: "XLI", displayName: "XLI 工業", displayNameEn: "Industrials", group: "etf" },
+
+  // === S&P 500 十一大類股（SPDR 類股 ETF，與類股指數走勢幾乎一致） ===
+  { symbol: "XLK", displayName: "資訊科技 XLK", displayNameEn: "Information Technology (XLK)", group: "sector" },
+  { symbol: "XLC", displayName: "通訊服務 XLC", displayNameEn: "Communication Services (XLC)", group: "sector" },
+  { symbol: "XLY", displayName: "非必需消費 XLY", displayNameEn: "Consumer Discretionary (XLY)", group: "sector" },
+  { symbol: "XLF", displayName: "金融 XLF", displayNameEn: "Financials (XLF)", group: "sector" },
+  { symbol: "XLV", displayName: "醫療保健 XLV", displayNameEn: "Health Care (XLV)", group: "sector" },
+  { symbol: "XLI", displayName: "工業 XLI", displayNameEn: "Industrials (XLI)", group: "sector" },
+  { symbol: "XLP", displayName: "必需消費 XLP", displayNameEn: "Consumer Staples (XLP)", group: "sector" },
+  { symbol: "XLE", displayName: "能源 XLE", displayNameEn: "Energy (XLE)", group: "sector" },
+  { symbol: "XLB", displayName: "原物料 XLB", displayNameEn: "Materials (XLB)", group: "sector" },
+  { symbol: "XLU", displayName: "公用事業 XLU", displayNameEn: "Utilities (XLU)", group: "sector" },
+  { symbol: "XLRE", displayName: "不動產 XLRE", displayNameEn: "Real Estate (XLRE)", group: "sector" },
 
   // === 商品 ===
   { symbol: "BZ=F", displayName: "Brent 原油", displayNameEn: "Brent Crude", group: "commodity" },
